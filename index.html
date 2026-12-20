@@ -1,12 +1,103 @@
-{
-  "ref": {
-    "object": "node",
-    "id": "870fe0ec-f102"
-  },
-  "engine": "prose",
-  "container": {
-    "kind": "project",
-    "id": "5d2dab7c-dd8a-4bb5-a755-3333f78cb370"
-  },
-  "payload": "{\"ops\": [{\"op\": \"replace\", \"target\": {\"kind\": \"find\", \"text\": \"document.getElementById('btn').onclick = async () => {\"}, \"with\": {\"from\": {\"kind\": \"inline\", \"content\": \"async function run() {\"}, \"as\": \"text\"}}, {\"op\": \"replace\", \"target\": {\"kind\": \"find\", \"text\": \"    speak('\u09b2\u09cb\u0995\u09c7\u09b6\u09a8 \u09aa\u09be\u0993\u09af\u09bc\u09be \u09af\u09be\u09af\u09bc\u09a8\u09bf\u0964');\\n  }\\n};\"}, \"with\": {\"from\": {\"kind\": \"inline\", \"content\": \"    speak('\u09b2\u09cb\u0995\u09c7\u09b6\u09a8 \u09aa\u09be\u0993\u09af\u09bc\u09be \u09af\u09be\u09af\u09bc\u09a8\u09bf\u0964');\\n  }\\n}\\ndocument.getElementById('btn').onclick = run;\\nwindow.addEventListener('load', () => setTimeout(run, 800));\"}, \"as\": \"text\"}}]}"
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>নামাজের সময়</title>
+<style>
+  body { margin:0; height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#0f3d2e; font-family:sans-serif; color:#fff; text-align:center; }
+  #btn { width:260px; height:260px; border-radius:50%; border:none; background:#1f9d6b; color:#fff; font-size:28px; box-shadow:0 8px 30px rgba(0,0,0,.4); }
+  #btn:active { background:#16805a; }
+  #msg { margin:24px; font-size:20px; min-height:60px; }
+  #times { font-size:14px; opacity:.8; line-height:1.8; }
+</style>
+</head>
+<body>
+<button id="btn">নামাজের সময়<br>জানতে চাপো</button>
+<div id="msg"></div>
+<div id="times"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/adhan@4.4.3/lib/bundles/adhan.umd.min.js"></script>
+<script>
+const names = {fajr:'ফজর', dhuhr:'যোহর', asr:'আসর', maghrib:'মাগরিব', isha:'ঈশা'};
+let coords = null;
+
+function getLocation() {
+  return new Promise((res, rej) => {
+    if (coords) return res(coords);
+    navigator.geolocation.getCurrentPosition(
+      p => { coords = new adhan.Coordinates(p.coords.latitude, p.coords.longitude); res(coords); },
+      e => rej(e), {enableHighAccuracy:true, timeout:15000});
+  });
 }
+
+function bn(n) { return String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]); }
+
+function dur(ms) {
+  const m = Math.floor(ms/60000), h = Math.floor(m/60), r = m%60;
+  if (h > 0) return bn(h) + ' ঘণ্টা ' + bn(r) + ' মিনিট';
+  return bn(r) + ' মিনিট';
+}
+
+function fmt(d) {
+  return d.toLocaleTimeString('bn-BD', {hour:'numeric', minute:'2-digit'});
+}
+
+function speak(text) {
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'bn-BD';
+  const voices = speechSynthesis.getVoices().filter(v => v.lang.startsWith('bn'));
+  const female = voices.find(v => /female|nabanita|tanishaa/i.test(v.name)) || voices[0];
+  if (female) u.voice = female;
+  speechSynthesis.speak(u);
+}
+
+async function run() {
+  const msgEl = document.getElementById('msg');
+  try {
+    const c = await getLocation();
+    const now = new Date();
+    const params = adhan.CalculationMethod.Karachi();
+    params.madhab = adhan.Madhab.Hanafi;
+    const t = new adhan.PrayerTimes(c, now, params);
+
+    const list = [
+      ['fajr', t.fajr, t.sunrise],
+      ['dhuhr', t.dhuhr, t.asr],
+      ['asr', t.asr, t.maghrib],
+      ['maghrib', t.maghrib, t.isha],
+      ['isha', t.isha, new Date(t.fajr.getTime() + 86400000)]
+    ];
+
+    document.getElementById('times').innerHTML =
+      list.map(x => names[x[0]] + ': ' + fmt(x[1])).join('<br>');
+
+    let text = '';
+    const cur = list.find(x => now >= x[1] && now < x[2]);
+    if (cur) {
+      text = 'এখন ' + names[cur[0]] + ' নামাজের সময়। আর ' + dur(cur[2] - now) + ' বাকি আছে।';
+    } else {
+      const passed = list.filter(x => now >= x[2]).pop();
+      const next = list.find(x => now < x[1]);
+      if (next) {
+        text = 'এখন নামাজের সময় নয়।';
+        if (passed) text += ' ' + names[passed[0]] + 'র সময় চলে গেছে।';
+        text += ' পরের ওয়াক্ত ' + names[next[0]] + ', আর ' + dur(next[1] - now) + ' পরে।';
+      } else {
+        text = 'এখন নামাজের সময় নয়। ফজরের জন্য অপেক্ষা করো।';
+      }
+    }
+    msgEl.textContent = text;
+    speak(text);
+  } catch (e) {
+    msgEl.textContent = 'লোকেশন পাওয়া যায়নি। GPS চালু করে আবার চাপো।';
+    speak('লোকেশন পাওয়া যায়নি।');
+  }
+}
+
+document.getElementById('btn').onclick = run;
+window.addEventListener('load', () => setTimeout(run, 800));
+</script>
+</body>
+</html>
