@@ -1,0 +1,12 @@
+{
+  "ref": {
+    "object": "node",
+    "id": "870fe0ec-f102"
+  },
+  "engine": "prose",
+  "container": {
+    "kind": "project",
+    "id": "5d2dab7c-dd8a-4bb5-a755-3333f78cb370"
+  },
+  "payload": "{\"ops\": [{\"op\": \"replace\", \"target\": {\"kind\": \"find\", \"text\": \"document.getElementById('btn').onclick = async () => {\"}, \"with\": {\"from\": {\"kind\": \"inline\", \"content\": \"async function run() {\"}, \"as\": \"text\"}}, {\"op\": \"replace\", \"target\": {\"kind\": \"find\", \"text\": \"    speak('\u09b2\u09cb\u0995\u09c7\u09b6\u09a8 \u09aa\u09be\u0993\u09af\u09bc\u09be \u09af\u09be\u09af\u09bc\u09a8\u09bf\u0964');\\n  }\\n};\"}, \"with\": {\"from\": {\"kind\": \"inline\", \"content\": \"    speak('\u09b2\u09cb\u0995\u09c7\u09b6\u09a8 \u09aa\u09be\u0993\u09af\u09bc\u09be \u09af\u09be\u09af\u09bc\u09a8\u09bf\u0964');\\n  }\\n}\\ndocument.getElementById('btn').onclick = run;\\nwindow.addEventListener('load', () => setTimeout(run, 800));\"}, \"as\": \"text\"}}]}"
+}
