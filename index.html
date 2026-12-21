@@ -48,6 +48,16 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 32px}
 .big:focus-visible{outline:4px solid var(--text);outline-offset:4px}
 .big-ic{font-size:3rem;line-height:1}
 .big-text{font-size:1.9rem;font-weight:700;line-height:1.25}
+.bars{display:none;align-items:center;justify-content:center;gap:12px;height:140px}
+.bars i{display:block;width:16px;height:100%;border-radius:999px;background:#fff;transform:scaleY(.25);animation:wave 1s ease-in-out infinite}
+.bars i:nth-child(1){animation-delay:-.9s}
+.bars i:nth-child(2){animation-delay:-.6s}
+.bars i:nth-child(3){animation-delay:-.3s}
+.bars i:nth-child(4){animation-delay:-.75s}
+.bars i:nth-child(5){animation-delay:-.45s}
+@keyframes wave{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
+.big.speaking .big-ic,.big.speaking .big-text{display:none}
+.big.speaking .bars{display:flex}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
 .status{border-left:8px solid var(--calm)}
@@ -87,6 +97,7 @@ tr.now td:last-child{border-radius:0 10px 10px 0;padding-right:12px}
   <button id="big" class="big" data-tone="calm" type="button" aria-label="নামাজের সময় শুনতে চাপুন">
     <span class="big-ic" aria-hidden="true">🔊</span>
     <span id="bigText" class="big-text">নামাজের সময় জানতে চাপো</span>
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
   </button>
 
   <div class="top">
@@ -412,7 +423,6 @@ tr.now td:last-child{border-radius:0 10px 10px 0;padding-right:12px}
     var v = pickVoice();
     if (v) { u.voice = v; u.lang = v.lang; }
     big.classList.add('speaking');
-    txt.textContent = 'বলা হচ্ছে...';
     var done = function () { big.classList.remove('speaking'); txt.textContent = IDLE_TEXT; };
     u.onend = done;
     u.onerror = done;
@@ -459,18 +469,4 @@ tr.now td:last-child{border-radius:0 10px 10px 0;padding-right:12px}
   /* লোডিং ডট: ১ থেকে ৭টা পর্যন্ত বাড়ে, তারপর আবার ১ থেকে শুরু */
   var dotsN = 0;
   setInterval(function () {
-    if (loading && !T) {
-      dotsN = dotsN % 7 + 1;
-      var d = '';
-      for (var i = 0; i < dotsN; i++) d += '.';
-      $('badge').textContent = 'লোড হচ্ছে' + d;
-    }
-  }, 400);
-
-  syncPlace();
-  load();
-  setInterval(tick, 1000);
-})();
-</script>
-</body>
-</html>
+  
