@@ -469,4 +469,19 @@ tr.now td:last-child{border-radius:0 10px 10px 0;padding-right:12px}
   /* লোডিং ডট: ১ থেকে ৭টা পর্যন্ত বাড়ে, তারপর আবার ১ থেকে শুরু */
   var dotsN = 0;
   setInterval(function () {
-  
+      if (loading && !T) {
+      dotsN = dotsN % 7 + 1;
+      var d = '';
+      for (var i = 0; i < dotsN; i++) d += '.';
+      $('badge').textContent = 'লোড হচ্ছে' + d;
+    }
+  }, 400);
+
+  syncPlace();
+  load();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
+
