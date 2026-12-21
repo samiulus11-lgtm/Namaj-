@@ -474,6 +474,274 @@ tr.now td:last-child{border-radius:0 10px 10px 0;padding-right:12px}
 </script>
 </body>
 </html>
+আগামীকাল) ---------- */
+  function fetchDay(d) {
+    var ds = pad(d.getDate()) + '-' + pad(d.getMonth() + 1) + '-' + d.getFullYear();
+    var key = 'namaz:t:' + place.lat.toFixed(3) + ',' + place.lon.toFixed(3) + ':' + ds;
+    var raw = null;
+    try { raw = JSON.parse(sGet(key) || 'null'); } catch (e) {}
+    var p;
+    if (raw) {
+      p = Promise.resolve(raw);
+    } else {
+      var url = 'https://api.aladhan.com/v1/timings/' + ds +
+        '?latitude=' + place.lat + '&longitude=' + place.lon +
+        '&method=1&school=1&timezonestring=' + encodeURIComponent(place.tz || 'Asia/Dhaka');
+      p = fetch(url).then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      }).then(function (j) {
+        var t = j.data.timings;
+        var o = { Fajr: t.Fajr, Sunrise: t.Sunrise, Dhuhr: t.Dhuhr, Asr: t.Asr, Sunset: t.Sunset, Maghrib: t.Maghrib, Isha: t.Isha };
+        sSet(key, JSON.stringify(o));
+        return o;
+      });
+    }
+    return p.then(function (o) {
+      return {
+        Fajr: toDate(d, o.Fajr), Sunrise: toDate(d, o.Sunrise), Dhuhr: toDate(d, o.Dhuhr),
+        Asr: toDate(d, o.Asr), Sunset: toDate(d, o.Sunset), Maghrib: toDate(d, o.Maghrib), Isha: toDate(d, o.Isha)
+      };
+    });
+  }
+
+  function winsFor(x, nextFajr) {
+    var sr = new Date(x.Sunrise.getTime() + CFG.SUNRISE * MIN);
+    var zw = new Date(x.Dhuhr.getTime() - CFG.ZAWAL * MIN);
+    return [
+      { k: 'fajr', kind: 'fard', s: x.Fajr, e: x.Sunrise },
+      { k: 'sunrise', kind: 'forbid', s: x.Sunrise, e: sr },
+      { k: 'gap', kind: 'gap', s: sr, e: zw, next: 'dhuhr', until: x.Dhuhr },
+      { k: 'zawal', kind: 'forbid', s: zw, e: x.Dhuhr },
+      { k: 'dhuhr', kind: 'fard', s: x.Dhuhr, e: x.Asr },
+      { k: 'asr', kind: 'fard', s: x.Asr, e: x.Sunset },
+      { k: 'maghrib', kind: 'fard', s: x.Maghrib, e: x.Isha },
+      { k: 'isha', kind: 'fard', s: x.Isha, e: nextFajr }
+    ];
+  }
+
+  function build() {
+    wins = winsFor(T.y, T.t.Fajr)
+      .concat(winsFor(T.t, T.tm.Fajr))
+      .concat([{ k: 'fajr', kind: 'fard', s: T.tm.Fajr, e: T.tm.Sunrise }]);
+    wins.sort(function (a, b) { return a.s - b.s; });
+  }
+
+  function buildTable() {
+    var rows = [
+      ['fajr', 'ফজর', T.t.Fajr], ['sunrise', 'সূর্যোদয়', T.t.Sunrise], ['dhuhr', 'জোহর', T.t.Dhuhr],
+      ['asr', 'আসর', T.t.Asr], ['maghrib', 'মাগরিব', T.t.Maghrib], ['isha', 'ইশা', T.t.Isha]
+    ];
+    var tb = $('table').tBodies[0];
+    tb.innerHTML = '';
+    rows.forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-k', r[0]);
+      var a = document.createElement('td'); a.textContent = r[1];
+      var b = document.createElement('td'); b.textContent = fmtTime(r[2], false);
+      tr.appendChild(a); tr.appendChild(b); tb.appendChild(tr);
+    });
+  }
+
+  /* ---------- এখন কী অবস্থা ---------- */
+  function status(now) {
+    var cur = null, i;
+    for (i = 0; i < wins.length; i++) {
+      if (now >= wins[i].s && now < wins[i].e) { cur = wins[i]; break; }
+    }
+    if (!cur) {
+      var nx = null;
+      for (i = 0; i < wins.length; i++) {
+        if (wins[i].kind === 'fard' && wins[i].s > now) { nx = wins[i]; break; }
+      }
+      cur = { k: 'gap', kind: 'gap', s: now, e: now, next: nx ? nx.k : 'fajr', until: nx ? nx.s : now };
+    }
+
+    if (cur.kind === 'fard') {
+      var rem = cur.e - now, el = now - cur.s, n = NAMES[cur.k], tone = 'good', msg;
+      if (rem <= CFG.NEAR_END * MIN) {
+        tone = cur.k === 'asr' ? 'bad' : 'warn';
+        msg = NEAR[cur.k];
+      } else if (el < CFG.START * MIN) {
+        msg = n[1] + ' ওয়াক্ত শুরু হয়েছে। প্রথম ওয়াক্তেই নামাজ পড়ে নিন।';
+      } else {
+        msg = n[1] + ' ওয়াক্ত চলছে। যথাসময়ে নামাজ পড়ে নিন।';
+      }
+      return {
+        key: cur.k, tone: tone, badge: n[0] + ' ওয়াক্ত চলছে', msg: msg,
+        label: 'ওয়াক্ত শেষ হতে', remain: rem, progress: (now - cur.s) / (cur.e - cur.s)
+      };
+    }
+    if (cur.kind === 'forbid') {
+      return {
+        key: null, tone: 'bad', badge: 'নামাজের নিষিদ্ধ সময়', msg: FORBID[cur.k],
+        label: 'নিষিদ্ধ সময় শেষ হতে', remain: cur.e - now, progress: (now - cur.s) / (cur.e - cur.s)
+      };
+    }
+    var nn = NAMES[cur.next];
+    return {
+      key: null, tone: 'calm', badge: 'এখন ফরজ নামাজের ওয়াক্ত নেই',
+      msg: 'এখন কোনো ফরজ নামাজের ওয়াক্ত নেই। পরের নামাজ ' + nn[0] + '।',
+      label: nn[1] + ' ওয়াক্ত শুরু হতে', remain: cur.until - now, progress: null
+    };
+  }
+
+  /* ---------- স্ক্রিনে দেখানো ---------- */
+  function tick() {
+    var now = new Date();
+    if (dayKey(now) !== loadedKey && !loading && Date.now() >= retryAt) load();
+
+    $('clock').textContent = fmtTime(now, true);
+    $('sentence').textContent = 'এখন সময় ' + sentence(now);
+    if (!T) return;
+
+    var st = status(now);
+    var box = $('status');
+    box.className = 'card status ' + (st.tone === 'calm' ? '' : st.tone);
+    $('big').setAttribute('data-tone', st.tone);
+    $('badge').textContent = st.badge;
+    $('msg').textContent = st.msg;
+    $('countLabel').textContent = st.label + ' বাকি';
+    $('count').textContent = hms(st.remain);
+    $('countBox').hidden = false;
+    $('retry').hidden = true;
+
+    var bw = $('barWrap');
+    if (st.progress === null) {
+      bw.hidden = true;
+    } else {
+      bw.hidden = false;
+      $('barFill').style.width = Math.min(100, Math.max(0, st.progress * 100)).toFixed(1) + '%';
+    }
+
+    var rows = $('table').tBodies[0].rows;
+    for (var i = 0; i < rows.length; i++) {
+      rows[i].className = rows[i].getAttribute('data-k') === st.key ? 'now' : '';
+    }
+  }
+
+  function showError() {
+    $('badge').textContent = 'সময় আনা যায়নি';
+    $('status').className = 'card status bad';
+    $('msg').textContent = 'নামাজের সময় আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।';
+    $('countBox').hidden = true;
+    $('barWrap').hidden = true;
+    $('retry').hidden = false;
+  }
+
+  function load() {
+    loading = true;
+    var now = new Date();
+    if (loadedKey !== dayKey(now)) T = null;
+    var y = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+    var t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var tm = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    Promise.all([fetchDay(y), fetchDay(t), fetchDay(tm)]).then(function (r) {
+      T = { y: r[0], t: r[1], tm: r[2] };
+      loadedKey = dayKey(now);
+      build();
+      buildTable();
+    }).catch(function () {
+      retryAt = Date.now() + 30000;
+      if (!T) showError();
+    }).then(function () {
+      loading = false;
+      tick();
+    });
+  }
+
+  /* ---------- বড় বোতাম: চাপলে বলবে ---------- */
+  function pickVoice() {
+    try {
+      var v = window.speechSynthesis.getVoices();
+      for (var i = 0; i < v.length; i++) { if (/^bn/i.test(v[i].lang)) return v[i]; }
+    } catch (e) {}
+    return null;
+  }
+
+  function speakNow() {
+    var big = $('big'), txt = $('bigText'), text;
+    if (!T) {
+      text = 'নামাজের সময় এখনো আনা যায়নি। ইন্টারনেট চালু আছে কিনা দেখুন।';
+      retryAt = 0;
+      if (!loading) load();
+    } else {
+      var now = new Date(), st = status(now);
+      text = 'এখন সময় ' + sentenceSpoken(now) + '। ' + st.msg + ' ' + st.label + ' ' + spoken(st.remain) + ' বাকি আছে।';
+    }
+    if (!('speechSynthesis' in window)) {
+      txt.textContent = 'এই ফোনে কথা শোনা যাবে না, নিচের লেখা দেখুন';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'bn-BD';
+    u.rate = 0.9;
+    var v = pickVoice();
+    if (v) { u.voice = v; u.lang = v.lang; }
+    big.classList.add('speaking');
+    txt.textContent = 'বলা হচ্ছে...';
+    var done = function () { big.classList.remove('speaking'); txt.textContent = IDLE_TEXT; };
+    u.onend = done;
+    u.onerror = done;
+    window.speechSynthesis.speak(u);
+  }
+
+  $('big').addEventListener('click', speakNow);
+
+  /* ---------- অন্যান্য বোতাম ---------- */
+  function syncPlace() {
+    $('place').textContent = place.name;
+    $('reset').hidden = place.name === DEFAULT_PLACE.name;
+  }
+  function reloadAll() {
+    T = null; loadedKey = ''; retryAt = 0; syncPlace(); load();
+  }
+
+  $('loc').addEventListener('click', function () {
+    if (!navigator.geolocation) { $('place').textContent = 'লোকেশন সাপোর্ট নেই'; return; }
+    $('place').textContent = 'খোঁজা হচ্ছে...';
+    navigator.geolocation.getCurrentPosition(function (p) {
+      var tz = 'Asia/Dhaka';
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
+      place = { lat: p.coords.latitude, lon: p.coords.longitude, tz: tz, name: 'আপনার লোকেশন' };
+      sSet('namaz:place2', JSON.stringify(place));
+      reloadAll();
+    }, function () {
+      $('place').textContent = 'লোকেশন পাওয়া যায়নি';
+      setTimeout(syncPlace, 2500);
+    }, { timeout: 10000, maximumAge: 600000 });
+  });
+
+  $('reset').addEventListener('click', function () {
+    place = DEFAULT_PLACE;
+    sSet('namaz:place2', JSON.stringify(place));
+    reloadAll();
+  });
+
+  $('retry').addEventListener('click', function () { retryAt = 0; load(); });
+
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
+
+  try { window.speechSynthesis.getVoices(); } catch (e) {}
+  /* লোডিং ডট: ১ থেকে ৭টা পর্যন্ত বাড়ে, তারপর আবার ১ থেকে শুরু */
+  var dotsN = 0;
+  setInterval(function () {
+    if (loading && !T) {
+      dotsN = dotsN % 7 + 1;
+      var d = '';
+      for (var i = 0; i < dotsN; i++) d += '.';
+      $('badge').textContent = 'লোড হচ্ছে' + d;
+    }
+  }, 400);
+
+  syncPlace();
+  load();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
 fetchDay(d) {
     var ds = pad(d.getDate()) + '-' + pad(d.getMonth() + 1) + '-' + d.getFullYear();
     var key = 'namaz:t:' + place.lat.toFixed(3) + ',' + place.lon.toFixed(3) + ':' + ds;
