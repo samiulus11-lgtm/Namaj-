@@ -9,23 +9,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#eef2f6; --card:#ffffff; --text:#14213d; --muted:#586379; --line:#dde3ec;
-  --good:#0f6b66; --goodbg:#dff1ef;
-  --warn:#8a5a00; --warnbg:#fbeccb;
-  --bad:#a8322d; --badbg:#fadedb;
-  --calm:#3a4f7a; --calmbg:#e3e9f4;
-  --track:#dde3ec;
-  color-scheme:light dark;
+--bg:#eef2f6; --card:#ffffff; --text:#14213d; --muted:#586379; --line:#dde3ec;
+--good:#0f6b66; --goodbg:#dff1ef;
+--warn:#8a5a00; --warnbg:#fbeccb;
+--bad:#a8322d; --badbg:#fadedb;
+--calm:#3a4f7a; --calmbg:#e3e9f4;
+--track:#dde3ec;
+color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){
-  :root{
-    --bg:#0e1524; --card:#161f33; --text:#e9eefb; --muted:#9aa7c2; --line:#26324d;
-    --good:#6fd1c9; --goodbg:#12343a;
-    --warn:#f0bf62; --warnbg:#3a2c10;
-    --bad:#ff9a92; --badbg:#431d1b;
-    --calm:#9db6ec; --calmbg:#1d2a47;
-    --track:#26324d;
-  }
+:root{
+--bg:#0e1524; --card:#161f33; --text:#e9eefb; --muted:#9aa7c2; --line:#26324d;
+--good:#6fd1c9; --goodbg:#12343a;
+--warn:#f0bf62; --warnbg:#3a2c10;
+--bad:#ff9a92; --badbg:#431d1b;
+--calm:#9db6ec; --calmbg:#1d2a47;
+--track:#26324d;
+}
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;font-size:18px}
@@ -33,12 +33,11 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 32px}
 .top{text-align:center;margin:14px 0 12px}
 .clock{font-size:1.8rem;font-weight:700;line-height:1.2}
 .muted{color:var(--muted);font-size:.95rem}
-
 .big{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-  width:min(80vw,340px);aspect-ratio:1;margin:18px auto;padding:20px;border:0;border-radius:50%;
-  background:#1f9d63;color:#fff;font:inherit;cursor:pointer;text-align:center;
-  box-shadow:0 8px 24px rgba(0,0,0,.25);
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+width:min(80vw,340px);aspect-ratio:1;margin:18px auto;padding:20px;border:0;border-radius:50%;
+background:#1f9d63;color:#fff;font:inherit;cursor:pointer;text-align:center;
+box-shadow:0 8px 24px rgba(0,0,0,.25);
 }
 .big[data-tone="warn"]{background:#9a6200}
 .big[data-tone="bad"]{background:#b3261e}
@@ -58,7 +57,6 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 32px}
 @keyframes wave{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
 .big.speaking .big-ic,.big.speaking .big-text{display:none}
 .big.speaking .bars{display:flex}
-
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
 .status{border-left:8px solid var(--calm)}
 .status.good{border-left-color:var(--good)}
@@ -77,7 +75,6 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 32px}
 .bad .bar i{background:var(--bad)}
 .btn{margin-top:12px;font:inherit;font-weight:600;font-size:1.1rem;background:var(--text);color:var(--bg);border:0;border-radius:12px;padding:12px 18px;cursor:pointer}
 .btn:focus-visible,.link:focus-visible{outline:3px solid var(--calm);outline-offset:2px}
-
 table{width:100%;border-collapse:collapse}
 td{padding:12px 8px;border-bottom:1px solid var(--line);font-size:1.35rem}
 tr:last-child td{border-bottom:0}
@@ -85,7 +82,6 @@ td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 tr.now td{font-weight:700;color:var(--good);background:var(--goodbg)}
 tr.now td:first-child{border-radius:10px 0 0 10px;padding-left:12px}
 tr.now td:last-child{border-radius:0 10px 10px 0;padding-right:12px}
-
 .bottom{display:flex;justify-content:center;gap:16px;margin:6px 0}
 .link{background:none;border:0;color:var(--calm);font:inherit;font-size:1rem;padding:8px;cursor:pointer}
 .foot{color:var(--muted);font-size:.85rem;margin:8px 4px 0;text-align:center}
@@ -94,394 +90,391 @@ tr.now td:last-child{border-radius:0 10px 10px 0;padding-right:12px}
 </head>
 <body>
 <main>
-  <button id="big" class="big" data-tone="calm" type="button" aria-label="নামাজের সময় শুনতে চাপুন">
-    <span class="big-ic" aria-hidden="true">🔊</span>
-    <span id="bigText" class="big-text">নামাজের সময় জানতে চাপো</span>
-    <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-  </button>
-
-  <div class="top">
-    <div id="clock" class="clock">--:--:--</div>
-    <div id="sentence" class="muted"></div>
-  </div>
-
-  <section id="status" class="card status">
-    <span id="badge" class="badge">লোড হচ্ছে.</span>
-    <p id="msg" class="msg">আজকের নামাজের সময় আনা হচ্ছে...</p>
-    <div id="barWrap" class="bar" hidden><i id="barFill"></i></div>
-    <div id="countBox" hidden>
-      <span id="countLabel" class="count-label"></span>
-      <span id="count" class="count"></span>
-    </div>
-    <button id="retry" class="btn" type="button" hidden>আবার চেষ্টা করুন</button>
-  </section>
-
-  <section class="card"><table id="table"><tbody></tbody></table></section>
-
-  <div class="bottom">
-    <button id="loc" class="link" type="button">📍 <span id="place">মাদারগঞ্জ, জামালপুর</span></button>
-    <button id="reset" class="link" type="button" hidden>মাদারগঞ্জ ব্যবহার করুন</button>
-  </div>
-
-  <p class="foot">সময়ের উৎস: Aladhan (করাচি পদ্ধতি, হানাফি আসর)। নিষিদ্ধ ও মাকরুহ সময়ের হিসাব আনুমানিক, তাই নিশ্চিত হতে স্থানীয় মসজিদের সময়সূচি ও আলেমের পরামর্শ দেখুন।</p>
+<button id="big" class="big" data-tone="calm" type="button" aria-label="নামাজের সময় শুনতে চাপুন">
+<span class="big-ic" aria-hidden="true">🔊</span>
+<span id="bigText" class="big-text">নামাজের সময় জানতে চাপো</span>
+<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+</button>
+<div class="top">
+<div id="clock" class="clock">--:--:--</div>
+<div id="sentence" class="muted"></div>
+</div>
+<section id="status" class="card status">
+<span id="badge" class="badge">লোড হচ্ছে.</span>
+<p id="msg" class="msg">আজকের নামাজের সময় আনা হচ্ছে...</p>
+<div id="barWrap" class="bar" hidden><i id="barFill"></i></div>
+<div id="countBox" hidden>
+<span id="countLabel" class="count-label"></span>
+<span id="count" class="count"></span>
+</div>
+<button id="retry" class="btn" type="button" hidden>আবার চেষ্টা করুন</button>
+</section>
+<section class="card"><table id="table"><tbody></tbody></table></section>
+<div class="bottom">
+<button id="loc" class="link" type="button">📍 <span id="place">মাদারগঞ্জ, জামালপুর</span></button>
+<button id="reset" class="link" type="button" hidden>মাদারগঞ্জ ব্যবহার করুন</button>
+</div>
+<p class="foot">সময়ের উৎস: Aladhan (করাচি পদ্ধতি, হানাফি আসর)। নিষিদ্ধ ও মাকরুহ সময়ের হিসাব আনুমানিক, তাই নিশ্চিত হতে স্থানীয় মসজিদের সময়সূচি ও আলেমের পরামর্শ দেখুন।</p>
 </main>
-
 <script>
 (function () {
-  'use strict';
-
-  /* ---------- সেটিংস (দরকার হলে এখানে বদলান) ---------- */
-  var MIN = 60000;
-  var CFG = {
-    START: 15,    // ওয়াক্ত শুরুর কত মিনিট পর্যন্ত "ওয়াক্ত শুরু হয়েছে" বলবে
-    NEAR_END: 20, // ওয়াক্ত শেষের কত মিনিট আগে "তাড়াতাড়ি পড়ুন" বলবে
-    SUNRISE: 15,  // সূর্যোদয়ের পর কত মিনিট নামাজ নিষিদ্ধ
-    ZAWAL: 6      // জোহরের আগে কত মিনিট (দুপুর) নামাজ নিষিদ্ধ
-  };
-  var IDLE_TEXT = 'নামাজের সময় জানতে চাপো';
-  var DEFAULT_PLACE = { lat: 24.8500, lon: 89.8000, tz: 'Asia/Dhaka', name: 'মাদারগঞ্জ, জামালপুর' };
-
-  var NAMES = {
-    fajr: ['ফজর', 'ফজরের'],
-    dhuhr: ['জোহর', 'জোহরের'],
-    asr: ['আসর', 'আসরের'],
-    maghrib: ['মাগরিব', 'মাগরিবের'],
-    isha: ['ইশা', 'ইশার']
-  };
-  var NEAR = {
-    fajr: 'ফজরের ওয়াক্ত প্রায় শেষ, একটু পরেই সূর্যোদয়। তাড়াতাড়ি নামাজ পড়ুন।',
-    dhuhr: 'জোহরের ওয়াক্ত প্রায় শেষ, একটু পরেই আসরের ওয়াক্ত শুরু। তাড়াতাড়ি নামাজ পড়ুন।',
-    asr: 'আসরের ওয়াক্ত প্রায় শেষ, সূর্য হলুদ হয়ে আসছে। এই সময় নামাজ মাকরুহ, তবে আজকের আসর না পড়ে থাকলে এখনই পড়ে নিন। নফল নামাজ এখন পড়া যাবে না।',
-    maghrib: 'মাগরিবের ওয়াক্ত প্রায় শেষ, একটু পরেই ইশার সময় শুরু। তাড়াতাড়ি নামাজ পড়ুন।',
-    isha: 'ইশার ওয়াক্ত প্রায় শেষ, একটু পরেই ফজরের সময়। তাড়াতাড়ি নামাজ পড়ুন।'
-  };
-  var FORBID = {
-    sunrise: 'এখন সূর্যোদয়ের সময়, নামাজ পড়া নিষিদ্ধ। ফজর না পড়ে থাকলে এই সময় শেষ হওয়ার পর কাযা পড়ুন।',
-    zawal: 'এখন দুপুরের নিষিদ্ধ সময় (সূর্য ঠিক মাথার উপরে), এখন নামাজ পড়া যাবে না। জোহরের ওয়াক্ত শুরু হতে আর একটু বাকি।'
-  };
-
-  /* ---------- ছোট সাহায্যকারী ফাংশন ---------- */
-  var BN = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-  var WORDS = ['শূন্য', 'এক', 'দুই', 'তিন', 'চার', 'পাঁচ', 'ছয়', 'সাত', 'আট', 'নয়', 'দশ',
-    'এগারো', 'বারো', 'তেরো', 'চৌদ্দ', 'পনেরো', 'ষোলো', 'সতেরো', 'আঠারো', 'উনিশ', 'কুড়ি',
-    'একুশ', 'বাইশ', 'তেইশ', 'চব্বিশ', 'পঁচিশ', 'ছাব্বিশ', 'সাতাশ', 'আটাশ', 'ঊনত্রিশ', 'ত্রিশ',
-    'একত্রিশ', 'বত্রিশ', 'তেত্রিশ', 'চৌত্রিশ', 'পঁয়ত্রিশ', 'ছত্রিশ', 'সাঁইত্রিশ', 'আটত্রিশ', 'ঊনচল্লিশ', 'চল্লিশ',
-    'একচল্লিশ', 'বিয়াল্লিশ', 'তেতাল্লিশ', 'চুয়াল্লিশ', 'পঁয়তাল্লিশ', 'ছেচল্লিশ', 'সাতচল্লিশ', 'আটচল্লিশ', 'ঊনপঞ্চাশ', 'পঞ্চাশ',
-    'একান্ন', 'বাহান্ন', 'তিপ্পান্ন', 'চুয়ান্ন', 'পঞ্চান্ন', 'ছাপ্পান্ন', 'সাতান্ন', 'আটান্ন', 'ঊনষাট'];
-  function bn(s) { return String(s).replace(/\d/g, function (d) { return BN[d]; }); }
-  function w(n) { return WORDS[n] || bn(n); }
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function sGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function sSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function $(id) { return document.getElementById(id); }
-  function dayKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-  function period(h) {
-    if (h >= 4 && h < 12) return 'সকাল';
-    if (h >= 12 && h < 16) return 'দুপুর';
-    if (h >= 16 && h < 18) return 'বিকাল';
-    if (h >= 18 && h < 20) return 'সন্ধ্যা';
-    return 'রাত';
-  }
-  function fmtTime(d, withSec) {
-    var h = d.getHours(), h12 = h % 12 || 12;
-    return period(h) + ' ' + bn(h12) + ':' + bn(pad(d.getMinutes())) + (withSec ? ':' + bn(pad(d.getSeconds())) : '');
-  }
-  function sentence(d) {
-    var h = d.getHours(), h12 = h % 12 || 12, m = d.getMinutes();
-    return period(h) + ' ' + bn(h12) + (m === 0 ? 'টা বাজে' : 'টা ' + bn(m) + ' মিনিট');
-  }
-  function sentenceSpoken(d) {
-    var h = d.getHours(), h12 = h % 12 || 12, m = d.getMinutes();
-    return period(h) + ' ' + w(h12) + (m === 0 ? 'টা বাজে' : 'টা ' + w(m) + ' মিনিট');
-  }
-  function hms(ms) {
-    var s = Math.max(0, Math.floor(ms / 1000));
-    return bn(pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60));
-  }
-  function spoken(ms) {
-    var total = Math.max(0, Math.ceil(ms / MIN)), h = Math.floor(total / 60), m = total % 60;
-    if (h > 0) return w(h) + ' ঘণ্টা' + (m ? ' ' + w(m) + ' মিনিট' : '');
-    return w(m) + ' মিনিট';
-  }
-  function toDate(base, str) {
-    var m = /(\d{1,2}):(\d{2})/.exec(str);
-    return new Date(base.getFullYear(), base.getMonth(), base.getDate(), +m[1], +m[2], 0);
-  }
-
-  /* ---------- অবস্থা ---------- */
-  var place = DEFAULT_PLACE;
-  try {
-    var saved = JSON.parse(sGet('namaz:place2') || 'null');
-    if (saved && typeof saved.lat === 'number' && typeof saved.lon === 'number') place = saved;
-  } catch (e) {}
-
-  var T = null, wins = [], loadedKey = '', loading = false, retryAt = 0;
-
-  /* ---------- নামাজের সময় আনা (আগের দিন, আজ, আগামীকাল) ---------- */
-  function fetchDay(d) {
-    var ds = pad(d.getDate()) + '-' + pad(d.getMonth() + 1) + '-' + d.getFullYear();
-    var key = 'namaz:t:' + place.lat.toFixed(3) + ',' + place.lon.toFixed(3) + ':' + ds;
-    var raw = null;
-    try { raw = JSON.parse(sGet(key) || 'null'); } catch (e) {}
-    var p;
-    if (raw) {
-      p = Promise.resolve(raw);
-    } else {
-      var url = 'https://api.aladhan.com/v1/timings/' + ds +
-        '?latitude=' + place.lat + '&longitude=' + place.lon +
-        '&method=1&school=1&timezonestring=' + encodeURIComponent(place.tz || 'Asia/Dhaka');
-      p = fetch(url).then(function (r) {
-        if (!r.ok) throw new Error('http ' + r.status);
-        return r.json();
-      }).then(function (j) {
-        var t = j.data.timings;
-        var o = { Fajr: t.Fajr, Sunrise: t.Sunrise, Dhuhr: t.Dhuhr, Asr: t.Asr, Sunset: t.Sunset, Maghrib: t.Maghrib, Isha: t.Isha };
-        sSet(key, JSON.stringify(o));
-        return o;
-      });
-    }
-    return p.then(function (o) {
-      return {
-        Fajr: toDate(d, o.Fajr), Sunrise: toDate(d, o.Sunrise), Dhuhr: toDate(d, o.Dhuhr),
-        Asr: toDate(d, o.Asr), Sunset: toDate(d, o.Sunset), Maghrib: toDate(d, o.Maghrib), Isha: toDate(d, o.Isha)
-      };
-    });
-  }
-
-  function winsFor(x, nextFajr) {
-    var sr = new Date(x.Sunrise.getTime() + CFG.SUNRISE * MIN);
-    var zw = new Date(x.Dhuhr.getTime() - CFG.ZAWAL * MIN);
-    return [
-      { k: 'fajr', kind: 'fard', s: x.Fajr, e: x.Sunrise },
-      { k: 'sunrise', kind: 'forbid', s: x.Sunrise, e: sr },
-      { k: 'gap', kind: 'gap', s: sr, e: zw, next: 'dhuhr', until: x.Dhuhr },
-      { k: 'zawal', kind: 'forbid', s: zw, e: x.Dhuhr },
-      { k: 'dhuhr', kind: 'fard', s: x.Dhuhr, e: x.Asr },
-      { k: 'asr', kind: 'fard', s: x.Asr, e: x.Sunset },
-      { k: 'maghrib', kind: 'fard', s: x.Maghrib, e: x.Isha },
-      { k: 'isha', kind: 'fard', s: x.Isha, e: nextFajr }
-    ];
-  }
-
-  function build() {
-    wins = winsFor(T.y, T.t.Fajr)
-      .concat(winsFor(T.t, T.tm.Fajr))
-      .concat([{ k: 'fajr', kind: 'fard', s: T.tm.Fajr, e: T.tm.Sunrise }]);
-    wins.sort(function (a, b) { return a.s - b.s; });
-  }
-
-  function buildTable() {
-    var rows = [
-      ['fajr', 'ফজর', T.t.Fajr], ['sunrise', 'সূর্যোদয়', T.t.Sunrise], ['dhuhr', 'জোহর', T.t.Dhuhr],
-      ['asr', 'আসর', T.t.Asr], ['maghrib', 'মাগরিব', T.t.Maghrib], ['isha', 'ইশা', T.t.Isha]
-    ];
-    var tb = $('table').tBodies[0];
-    tb.innerHTML = '';
-    rows.forEach(function (r) {
-      var tr = document.createElement('tr');
-      tr.setAttribute('data-k', r[0]);
-      var a = document.createElement('td'); a.textContent = r[1];
-      var b = document.createElement('td'); b.textContent = fmtTime(r[2], false);
-      tr.appendChild(a); tr.appendChild(b); tb.appendChild(tr);
-    });
-  }
-
-  /* ---------- এখন কী অবস্থা ---------- */
-  function status(now) {
-    var cur = null, i;
-    for (i = 0; i < wins.length; i++) {
-      if (now >= wins[i].s && now < wins[i].e) { cur = wins[i]; break; }
-    }
-    if (!cur) {
-      var nx = null;
-      for (i = 0; i < wins.length; i++) {
-        if (wins[i].kind === 'fard' && wins[i].s > now) { nx = wins[i]; break; }
-      }
-      cur = { k: 'gap', kind: 'gap', s: now, e: now, next: nx ? nx.k : 'fajr', until: nx ? nx.s : now };
-    }
-
-    if (cur.kind === 'fard') {
-      var rem = cur.e - now, el = now - cur.s, n = NAMES[cur.k], tone = 'good', msg;
-      if (rem <= CFG.NEAR_END * MIN) {
-        tone = cur.k === 'asr' ? 'bad' : 'warn';
-        msg = NEAR[cur.k];
-      } else if (el < CFG.START * MIN) {
-        msg = n[1] + ' ওয়াক্ত শুরু হয়েছে। প্রথম ওয়াক্তেই নামাজ পড়ে নিন।';
-      } else {
-        msg = n[1] + ' ওয়াক্ত চলছে। যথাসময়ে নামাজ পড়ে নিন।';
-      }
-      return {
-        key: cur.k, tone: tone, badge: n[0] + ' ওয়াক্ত চলছে', msg: msg,
-        label: 'ওয়াক্ত শেষ হতে', remain: rem, progress: (now - cur.s) / (cur.e - cur.s)
-      };
-    }
-    if (cur.kind === 'forbid') {
-      return {
-        key: null, tone: 'bad', badge: 'নামাজের নিষিদ্ধ সময়', msg: FORBID[cur.k],
-        label: 'নিষিদ্ধ সময় শেষ হতে', remain: cur.e - now, progress: (now - cur.s) / (cur.e - cur.s)
-      };
-    }
-    var nn = NAMES[cur.next];
-    return {
-      key: null, tone: 'calm', badge: 'এখন ফরজ নামাজের ওয়াক্ত নেই',
-      msg: 'এখন কোনো ফরজ নামাজের ওয়াক্ত নেই। পরের নামাজ ' + nn[0] + '।',
-      label: nn[1] + ' ওয়াক্ত শুরু হতে', remain: cur.until - now, progress: null
-    };
-  }
-
-  /* ---------- স্ক্রিনে দেখানো ---------- */
-  function tick() {
-    var now = new Date();
-    if (dayKey(now) !== loadedKey && !loading && Date.now() >= retryAt) load();
-
-    $('clock').textContent = fmtTime(now, true);
-    $('sentence').textContent = 'এখন সময় ' + sentence(now);
-    if (!T) return;
-
-    var st = status(now);
-    var box = $('status');
-    box.className = 'card status ' + (st.tone === 'calm' ? '' : st.tone);
-    $('big').setAttribute('data-tone', st.tone);
-    $('badge').textContent = st.badge;
-    $('msg').textContent = st.msg;
-    $('countLabel').textContent = st.label + ' বাকি';
-    $('count').textContent = hms(st.remain);
-    $('countBox').hidden = false;
-    $('retry').hidden = true;
-
-    var bw = $('barWrap');
-    if (st.progress === null) {
-      bw.hidden = true;
-    } else {
-      bw.hidden = false;
-      $('barFill').style.width = Math.min(100, Math.max(0, st.progress * 100)).toFixed(1) + '%';
-    }
-
-    var rows = $('table').tBodies[0].rows;
-    for (var i = 0; i < rows.length; i++) {
-      rows[i].className = rows[i].getAttribute('data-k') === st.key ? 'now' : '';
-    }
-  }
-
-  function showError() {
-    $('badge').textContent = 'সময় আনা যায়নি';
-    $('status').className = 'card status bad';
-    $('msg').textContent = 'নামাজের সময় আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।';
-    $('countBox').hidden = true;
-    $('barWrap').hidden = true;
-    $('retry').hidden = false;
-  }
-
-  function load() {
-    loading = true;
-    var now = new Date();
-    if (loadedKey !== dayKey(now)) T = null;
-    var y = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
-    var t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var tm = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-    Promise.all([fetchDay(y), fetchDay(t), fetchDay(tm)]).then(function (r) {
-      T = { y: r[0], t: r[1], tm: r[2] };
-      loadedKey = dayKey(now);
-      build();
-      buildTable();
-    }).catch(function () {
-      retryAt = Date.now() + 30000;
-      if (!T) showError();
-    }).then(function () {
-      loading = false;
-      tick();
-    });
-  }
-
-  /* ---------- বড় বোতাম: চাপলে বলবে ---------- */
-  function pickVoice() {
-    try {
-      var v = window.speechSynthesis.getVoices();
-      for (var i = 0; i < v.length; i++) { if (/^bn/i.test(v[i].lang)) return v[i]; }
-    } catch (e) {}
-    return null;
-  }
-
-  function speakNow() {
-    var big = $('big'), txt = $('bigText'), text;
-    if (!T) {
-      text = 'নামাজের সময় এখনো আনা যায়নি। ইন্টারনেট চালু আছে কিনা দেখুন।';
-      retryAt = 0;
-      if (!loading) load();
-    } else {
-      var now = new Date(), st = status(now);
-      text = 'এখন সময় ' + sentenceSpoken(now) + '। ' + st.msg + ' ' + st.label + ' ' + spoken(st.remain) + ' বাকি আছে।';
-    }
-    if (!('speechSynthesis' in window)) {
-      txt.textContent = 'এই ফোনে কথা শোনা যাবে না, নিচের লেখা দেখুন';
-      return;
-    }
-    window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = 'bn-BD';
-    u.rate = 0.9;
-    var v = pickVoice();
-    if (v) { u.voice = v; u.lang = v.lang; }
-    big.classList.add('speaking');
-    var done = function () { big.classList.remove('speaking'); txt.textContent = IDLE_TEXT; };
-    u.onend = done;
-    u.onerror = done;
-    window.speechSynthesis.speak(u);
-  }
-
-  $('big').addEventListener('click', speakNow);
-
-  /* ---------- অন্যান্য বোতাম ---------- */
-  function syncPlace() {
-    $('place').textContent = place.name;
-    $('reset').hidden = place.name === DEFAULT_PLACE.name;
-  }
-  function reloadAll() {
-    T = null; loadedKey = ''; retryAt = 0; syncPlace(); load();
-  }
-
-  $('loc').addEventListener('click', function () {
-    if (!navigator.geolocation) { $('place').textContent = 'লোকেশন সাপোর্ট নেই'; return; }
-    $('place').textContent = 'খোঁজা হচ্ছে...';
-    navigator.geolocation.getCurrentPosition(function (p) {
-      var tz = 'Asia/Dhaka';
-      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
-      place = { lat: p.coords.latitude, lon: p.coords.longitude, tz: tz, name: 'আপনার লোকেশন' };
-      sSet('namaz:place2', JSON.stringify(place));
-      reloadAll();
-    }, function () {
-      $('place').textContent = 'লোকেশন পাওয়া যায়নি';
-      setTimeout(syncPlace, 2500);
-    }, { timeout: 10000, maximumAge: 600000 });
-  });
-
-  $('reset').addEventListener('click', function () {
-    place = DEFAULT_PLACE;
-    sSet('namaz:place2', JSON.stringify(place));
-    reloadAll();
-  });
-
-  $('retry').addEventListener('click', function () { retryAt = 0; load(); });
-
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
-
-  try { window.speechSynthesis.getVoices(); } catch (e) {}
-  /* লোডিং ডট: ১ থেকে ৭টা পর্যন্ত বাড়ে, তারপর আবার ১ থেকে শুরু */
-  var dotsN = 0;
-  setInterval(function () {
-      if (loading && !T) {
-      dotsN = dotsN % 7 + 1;
-      var d = '';
-      for (var i = 0; i < dotsN; i++) d += '.';
-      $('badge').textContent = 'লোড হচ্ছে' + d;
-    }
-  }, 400);
-
-  syncPlace();
-  load();
-  setInterval(tick, 1000);
-})();
-</script>
-</body>
-</html>
-
+'use strict';
+var MIN = 60000;
+var CFG = {
+START: 15,
+NEAR_END: 20,
+SUNRISE: 15,
+ZAWAL: 6
+};
+var IDLE_TEXT = 'নামাজের সময় জানতে চাপো';
+var DEFAULT_PLACE = { lat: 24.8500, lon: 89.8000, tz: 'Asia/Dhaka', name: 'মাদারগঞ্জ, জামালপুর' };
+var NAMES = {
+fajr: ['ফজর', 'ফজরের'],
+dhuhr: ['জোহর', 'জোহরের'],
+asr: ['আসর', 'আসরের'],
+maghrib: ['মাগরিব', 'মাগরিবের'],
+isha: ['ইশা', 'ইশার']
+};
+var NEAR = {
+fajr: 'ফজরের ওয়াক্ত প্রায় শেষ, একটু পরেই সূর্যোদয়। তাড়াতাড়ি নামাজ পড়ুন।',
+dhuhr: 'জোহরের ওয়াক্ত প্রায় শেষ, একটু পরেই আসরের ওয়াক্ত শুরু। তাড়াতাড়ি নামাজ পড়ুন।',
+asr: 'আসরের ওয়াক্ত প্রায় শেষ, সূর্য হলুদ হয়ে আসছে। এই সময় নামাজ মাকরুহ, তবে আজকের আসর না পড়ে থাকলে এখনই পড়ে নিন। নফল নামাজ এখন পড়া যাবে না।',
+maghrib: 'মাগরিবের ওয়াক্ত প্রায় শেষ, একটু পরেই ইশার সময় শুরু। তাড়াতাড়ি নামাজ পড়ুন।',
+isha: 'ইশার ওয়াক্ত প্রায় শেষ, একটু পরেই ফজরের সময়। তাড়াতাড়ি নামাজ পড়ুন।'
+};
+var FORBID = {
+sunrise: 'এখন সূর্যোদয়ের সময়, নামাজ পড়া নিষিদ্ধ। ফজর না পড়ে থাকলে এই সময় শেষ হওয়ার পর কাযা পড়ুন।',
+zawal: 'এখন দুপুরের নিষিদ্ধ সময় (সূর্য ঠিক মাথার উপরে), এখন নামাজ পড়া যাবে না। জোহরের ওয়াক্ত শুরু হতে আর একটু বাকি।'
+};
+var BN = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+var WORDS = ['শূন্য', 'এক', 'দুই', 'তিন', 'চার', 'পাঁচ', 'ছয়', 'সাত', 'আট', 'নয়', 'দশ',
+'এগারো', 'বারো', 'তেরো', 'চৌদ্দ', 'পনেরো', 'ষোলো', 'সতেরো', 'আঠারো', 'উনিশ', 'কুড়ি',
+'একুশ', 'বাইশ', 'তেইশ', 'চব্বিশ', 'পঁচিশ', 'ছাব্বিশ', 'সাতাশ', 'আটাশ', 'ঊনত্রিশ', 'ত্রিশ',
+'একত্রিশ', 'বত্রিশ', 'তেত্রিশ', 'চৌত্রিশ', 'পঁয়ত্রিশ', 'ছত্রিশ', 'সাঁইত্রিশ', 'আটত্রিশ', 'ঊনচল্লিশ', 'চল্লিশ',
+'একচল্লিশ', 'বিয়াল্লিশ', 'তেতাল্লিশ', 'চুয়াল্লিশ', 'পঁয়তাল্লিশ', 'ছেচল্লিশ', 'সাতচল্লিশ', 'আটচল্লিশ', 'ঊনপঞ্চাশ', 'পঞ্চাশ',
+'একান্ন', 'বাহান্ন', 'তিপ্পান্ন', 'চুয়ান্ন', 'পঞ্চান্ন', 'ছাপ্পান্ন', 'সাতান্ন', 'আটান্ন', 'ঊনষাট'];
+function bn(s) { return String(s).replace(/\d/g, function (d) { return BN[d]; }); }
+function w(n) { return WORDS[n] || bn(n); }
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function sGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function sSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function $(id) { return document.getElementById(id); }
+function dayKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function period(h) {
+if (h >= 4 && h < 12) return 'সকাল';
+if (h >= 12 && h < 16) return 'দুপুর';
+if (h >= 16 && h < 18) return 'বিকাল';
+if (h >= 18 && h < 20) return 'সন্ধ্যা';
+return 'রাত';
+}
+function fmtTime(d, withSec) {
+var h = d.getHours(), h12 = h % 12 || 12;
+return period(h) + ' ' + bn(h12) + ':' + bn(pad(d.getMinutes())) + (withSec ? ':' + bn(pad(d.getSeconds())) : '');
+}
+function sentence(d) {
+var h = d.getHours(), h12 = h % 12 || 12, m = d.getMinutes();
+return period(h) + ' ' + bn(h12) + (m === 0 ? 'টা বাজে' : 'টা ' + bn(m) + ' মিনিট');
+}
+function sentenceSpoken(d) {
+var h = d.getHours(), h12 = h % 12 || 12, m = d.getMinutes();
+return period(h) + ' ' + w(h12) + (m === 0 ? 'টা বাজে' : 'টা ' + w(m) + ' মিনিট');
+}
+function hms(ms) {
+var s = Math.max(0, Math.floor(ms / 1000));
+return bn(pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60));
+}
+function spoken(ms) {
+var total = Math.max(0, Math.ceil(ms / MIN)), h = Math.floor(total / 60), m = total % 60;
+if (h > 0) return w(h) + ' ঘণ্টা' + (m ? ' ' + w(m) + ' মিনিট' : '');
+return w(m) + ' মিনিট';
+}
+function toDate(base, str) {
+var m = /(\d{1,2}):(\d{2})/.exec(str);
+return new Date(base.getFullYear(), base.getMonth(), base.getDate(), +m[1], +m[2], 0);
+}
+var place = DEFAULT_PLACE;
+try {
+var saved = JSON.parse(sGet('namaz:place2') || 'null');
+if (saved && typeof saved.lat === 'number' && typeof saved.lon === 'number') place = saved;
+} catch (e) {}
+var T = null, wins = [], loadedKey = '', loading = false, retryAt = 0;
+function fetchDay(d) {
+var ds = pad(d.getDate()) + '-' + pad(d.getMonth() + 1) + '-' + d.getFullYear();
+var key = 'namaz:t:' + place.lat.toFixed(3) + ',' + place.lon.toFixed(3) + ':' + ds;
+var raw = null;
+try { raw = JSON.parse(sGet(key) || 'null'); } catch (e) {}
+var p;
+if (raw) {
+p = Promise.resolve(raw);
+} else {
+var url = 'https://api.aladhan.com/v1/timings/' + ds +
+'?latitude=' + place.lat + '&longitude=' + place.lon +
+'&method=1&school=1&timezonestring=' + encodeURIComponent(place.tz || 'Asia/Dhaka');
+p = fetch(url).then(function (r) {
+if (!r.ok) throw new Error('http ' + r.status);
+return r.json();
+}).then(function (j) {
+var t = j.data.timings;
+var o = { Fajr: t.Fajr, Sunrise: t.Sunrise, Dhuhr: t.Dhuhr, Asr: t.Asr, Sunset: t.Sunset, Maghrib: t.Maghrib, Isha: t.Isha };
+sSet(key, JSON.stringify(o));
+return o;
+});
+}
+return p.then(function (o) {
+return {
+Fajr: toDate(d, o.Fajr), Sunrise: toDate(d, o.Sunrise), Dhuhr: toDate(d, o.Dhuhr),
+Asr: toDate(d, o.Asr), Sunset: toDate(d, o.Sunset), Maghrib: toDate(d, o.Maghrib), Isha: toDate(d, o.Isha)
+};
+});
+}
+function winsFor(x, nextFajr) {
+var sr = new Date(x.Sunrise.getTime() + CFG.SUNRISE * MIN);
+var zw = new Date(x.Dhuhr.getTime() - CFG.ZAWAL * MIN);
+return [
+{ k: 'fajr', kind: 'fard', s: x.Fajr, e: x.Sunrise },
+{ k: 'sunrise', kind: 'forbid', s: x.Sunrise, e: sr },
+{ k: 'gap', kind: 'gap', s: sr, e: zw, next: 'dhuhr', until: x.Dhuhr },
+{ k: 'zawal', kind: 'forbid', s: zw, e: x.Dhuhr },
+{ k: 'dhuhr', kind: 'fard', s: x.Dhuhr, e: x.Asr },
+{ k: 'asr', kind: 'fard', s: x.Asr, e: x.Sunset },
+{ k: 'maghrib', kind: 'fard', s: x.Maghrib, e: x.Isha },
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>নামাজের সময়</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#eef2f6; --card:#ffffff; --text:#14213d; --muted:#586379; --line:#dde3ec;
+--good:#0f6b66; --goodbg:#dff1ef;
+--warn:#8a5a00; --warnbg:#fbeccb;
+--bad:#a8322d; --badbg:#fadedb;
+--calm:#3a4f7a; --calmbg:#e3e9f4;
+--track:#dde3ec;
+color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+:root{
+--bg:#0e1524; --card:#161f33; --text:#e9eefb; --muted:#9aa7c2; --line:#26324d;
+--good:#6fd1c9; --goodbg:#12343a;
+--warn:#f0bf62; --warnbg:#3a2c10;
+--bad:#ff9a92; --badbg:#431d1b;
+--calm:#9db6ec; --calmbg:#1d2a47;
+--track:#26324d;
+}
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;font-size:18px}
+main{max-width:520px;margin:0 auto;padding:16px 16px 32px}
+.top{text-align:center;margin:14px 0 12px}
+.clock{font-size:1.8rem;font-weight:700;line-height:1.2}
+.muted{color:var(--muted);font-size:.95rem}
+.big{
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+width:min(80vw,340px);aspect-ratio:1;margin:18px auto;padding:20px;border:0;border-radius:50%;
+background:#1f9d63;color:#fff;font:inherit;cursor:pointer;text-align:center;
+box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+.big[data-tone="warn"]{background:#9a6200}
+.big[data-tone="bad"]{background:#b3261e}
+.big[data-tone="calm"]{background:#2f6fb0}
+.big:active{transform:scale(.97)}
+.big.speaking{box-shadow:0 0 0 10px rgba(31,157,99,.35),0 8px 24px rgba(0,0,0,.25)}
+.big:focus-visible{outline:4px solid var(--text);outline-offset:4px}
+.big-ic{font-size:3rem;line-height:1}
+.big-text{font-size:1.9rem;font-weight:700;line-height:1.25}
+.bars{display:none;align-items:center;justify-content:center;gap:12px;height:140px}
+.bars i{display:block;width:16px;height:100%;border-radius:999px;background:#fff;transform:scaleY(.25);animation:wave 1s ease-in-out infinite}
+.bars i:nth-child(1){animation-delay:-.9s}
+.bars i:nth-child(2){animation-delay:-.6s}
+.bars i:nth-child(3){animation-delay:-.3s}
+.bars i:nth-child(4){animation-delay:-.75s}
+.bars i:nth-child(5){animation-delay:-.45s}
+@keyframes wave{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
+.big.speaking .big-ic,.big.speaking .big-text{display:none}
+.big.speaking .bars{display:flex}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.status{border-left:8px solid var(--calm)}
+.status.good{border-left-color:var(--good)}
+.status.warn{border-left-color:var(--warn)}
+.status.bad{border-left-color:var(--bad)}
+.badge{display:inline-block;font-size:1rem;font-weight:600;padding:2px 12px;border-radius:999px;background:var(--calmbg);color:var(--calm)}
+.good .badge{background:var(--goodbg);color:var(--good)}
+.warn .badge{background:var(--warnbg);color:var(--warn)}
+.bad .badge{background:var(--badbg);color:var(--bad)}
+.msg{font-size:1.3rem;font-weight:600;margin:10px 0 14px}
+.count-label{display:block;color:var(--muted);font-size:1rem}
+.count{display:block;font-size:2.4rem;font-weight:700;line-height:1.2}
+.bar{height:10px;border-radius:999px;background:var(--track);margin:12px 0 4px;overflow:hidden;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--good);border-radius:999px}
+.warn .bar i{background:var(--warn)}
+.bad .bar i{background:var(--bad)}
+.btn{margin-top:12px;font:inherit;font-weight:600;font-size:1.1rem;background:var(--text);color:var(--bg);border:0;border-radius:12px;padding:12px 18px;cursor:pointer}
+.btn:focus-visible,.link:focus-visible{outline:3px solid var(--calm);outline-offset:2px}
+table{width:100%;border-collapse:collapse}
+td{padding:12px 8px;border-bottom:1px solid var(--line);font-size:1.35rem}
+tr:last-child td{border-bottom:0}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tr.now td{font-weight:700;color:var(--good);background:var(--goodbg)}
+tr.now td:first-child{border-radius:10px 0 0 10px;padding-left:12px}
+tr.now td:last-child{border-radius:0 10px 10px 0;padding-right:12px}
+.bottom{display:flex;justify-content:center;gap:16px;margin:6px 0}
+.link{background:none;border:0;color:var(--calm);font:inherit;font-size:1rem;padding:8px;cursor:pointer}
+.foot{color:var(--muted);font-size:.85rem;margin:8px 4px 0;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<button id="big" class="big" data-tone="calm" type="button" aria-label="নামাজের সময় শুনতে চাপুন">
+<span class="big-ic" aria-hidden="true">🔊</span>
+<span id="bigText" class="big-text">নামাজের সময় জানতে চাপো</span>
+<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+</button>
+<div class="top">
+<div id="clock" class="clock">--:--:--</div>
+<div id="sentence" class="muted"></div>
+</div>
+<section id="status" class="card status">
+<span id="badge" class="badge">লোড হচ্ছে.</span>
+<p id="msg" class="msg">আজকের নামাজের সময় আনা হচ্ছে...</p>
+<div id="barWrap" class="bar" hidden><i id="barFill"></i></div>
+<div id="countBox" hidden>
+<span id="countLabel" class="count-label"></span>
+<span id="count" class="count"></span>
+</div>
+<button id="retry" class="btn" type="button" hidden>আবার চেষ্টা করুন</button>
+</section>
+<section class="card"><table id="table"><tbody></tbody></table></section>
+<div class="bottom">
+<button id="loc" class="link" type="button">📍 <span id="place">মাদারগঞ্জ, জামালপুর</span></button>
+<button id="reset" class="link" type="button" hidden>মাদারগঞ্জ ব্যবহার করুন</button>
+</div>
+<p class="foot">সময়ের উৎস: Aladhan (করাচি পদ্ধতি, হানাফি আসর)। নিষিদ্ধ ও মাকরুহ সময়ের হিসাব আনুমানিক, তাই নিশ্চিত হতে স্থানীয় মসজিদের সময়সূচি ও আলেমের পরামর্শ দেখুন।</p>
+</main>
+<script>
+(function () {
+'use strict';
+var MIN = 60000;
+var CFG = {
+START: 15,
+NEAR_END: 20,
+SUNRISE: 15,
+ZAWAL: 6
+};
+var IDLE_TEXT = 'নামাজের সময় জানতে চাপো';
+var DEFAULT_PLACE = { lat: 24.8500, lon: 89.8000, tz: 'Asia/Dhaka', name: 'মাদারগঞ্জ, জামালপুর' };
+var NAMES = {
+fajr: ['ফজর', 'ফজরের'],
+dhuhr: ['জোহর', 'জোহরের'],
+asr: ['আসর', 'আসরের'],
+maghrib: ['মাগরিব', 'মাগরিবের'],
+isha: ['ইশা', 'ইশার']
+};
+var NEAR = {
+fajr: 'ফজরের ওয়াক্ত প্রায় শেষ, একটু পরেই সূর্যোদয়। তাড়াতাড়ি নামাজ পড়ুন।',
+dhuhr: 'জোহরের ওয়াক্ত প্রায় শেষ, একটু পরেই আসরের ওয়াক্ত শুরু। তাড়াতাড়ি নামাজ পড়ুন।',
+asr: 'আসরের ওয়াক্ত প্রায় শেষ, সূর্য হলুদ হয়ে আসছে। এই সময় নামাজ মাকরুহ, তবে আজকের আসর না পড়ে থাকলে এখনই পড়ে নিন। নফল নামাজ এখন পড়া যাবে না।',
+maghrib: 'মাগরিবের ওয়াক্ত প্রায় শেষ, একটু পরেই ইশার সময় শুরু। তাড়াতাড়ি নামাজ পড়ুন।',
+isha: 'ইশার ওয়াক্ত প্রায় শেষ, একটু পরেই ফজরের সময়। তাড়াতাড়ি নামাজ পড়ুন।'
+};
+var FORBID = {
+sunrise: 'এখন সূর্যোদয়ের সময়, নামাজ পড়া নিষিদ্ধ। ফজর না পড়ে থাকলে এই সময় শেষ হওয়ার পর কাযা পড়ুন।',
+zawal: 'এখন দুপুরের নিষিদ্ধ সময় (সূর্য ঠিক মাথার উপরে), এখন নামাজ পড়া যাবে না। জোহরের ওয়াক্ত শুরু হতে আর একটু বাকি।'
+};
+var BN = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+var WORDS = ['শূন্য', 'এক', 'দুই', 'তিন', 'চার', 'পাঁচ', 'ছয়', 'সাত', 'আট', 'নয়', 'দশ',
+'এগারো', 'বারো', 'তেরো', 'চৌদ্দ', 'পনেরো', 'ষোলো', 'সতেরো', 'আঠারো', 'উনিশ', 'কুড়ি',
+'একুশ', 'বাইশ', 'তেইশ', 'চব্বিশ', 'পঁচিশ', 'ছাব্বিশ', 'সাতাশ', 'আটাশ', 'ঊনত্রিশ', 'ত্রিশ',
+'একত্রিশ', 'বত্রিশ', 'তেত্রিশ', 'চৌত্রিশ', 'পঁয়ত্রিশ', 'ছত্রিশ', 'সাঁইত্রিশ', 'আটত্রিশ', 'ঊনচল্লিশ', 'চল্লিশ',
+'একচল্লিশ', 'বিয়াল্লিশ', 'তেতাল্লিশ', 'চুয়াল্লিশ', 'পঁয়তাল্লিশ', 'ছেচল্লিশ', 'সাতচল্লিশ', 'আটচল্লিশ', 'ঊনপঞ্চাশ', 'পঞ্চাশ',
+'একান্ন', 'বাহান্ন', 'তিপ্পান্ন', 'চুয়ান্ন', 'পঞ্চান্ন', 'ছাপ্পান্ন', 'সাতান্ন', 'আটান্ন', 'ঊনষাট'];
+function bn(s) { return String(s).replace(/\d/g, function (d) { return BN[d]; }); }
+function w(n) { return WORDS[n] || bn(n); }
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function sGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function sSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function $(id) { return document.getElementById(id); }
+function dayKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function period(h) {
+if (h >= 4 && h < 12) return 'সকাল';
+if (h >= 12 && h < 16) return 'দুপুর';
+if (h >= 16 && h < 18) return 'বিকাল';
+if (h >= 18 && h < 20) return 'সন্ধ্যা';
+return 'রাত';
+}
+function fmtTime(d, withSec) {
+var h = d.getHours(), h12 = h % 12 || 12;
+return period(h) + ' ' + bn(h12) + ':' + bn(pad(d.getMinutes())) + (withSec ? ':' + bn(pad(d.getSeconds())) : '');
+}
+function sentence(d) {
+var h = d.getHours(), h12 = h % 12 || 12, m = d.getMinutes();
+return period(h) + ' ' + bn(h12) + (m === 0 ? 'টা বাজে' : 'টা ' + bn(m) + ' মিনিট');
+}
+function sentenceSpoken(d) {
+var h = d.getHours(), h12 = h % 12 || 12, m = d.getMinutes();
+return period(h) + ' ' + w(h12) + (m === 0 ? 'টা বাজে' : 'টা ' + w(m) + ' মিনিট');
+}
+function hms(ms) {
+var s = Math.max(0, Math.floor(ms / 1000));
+return bn(pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60));
+}
+function spoken(ms) {
+var total = Math.max(0, Math.ceil(ms / MIN)), h = Math.floor(total / 60), m = total % 60;
+if (h > 0) return w(h) + ' ঘণ্টা' + (m ? ' ' + w(m) + ' মিনিট' : '');
+return w(m) + ' মিনিট';
+}
+function toDate(base, str) {
+var m = /(\d{1,2}):(\d{2})/.exec(str);
+return new Date(base.getFullYear(), base.getMonth(), base.getDate(), +m[1], +m[2], 0);
+}
+var place = DEFAULT_PLACE;
+try {
+var saved = JSON.parse(sGet('namaz:place2') || 'null');
+if (saved && typeof saved.lat === 'number' && typeof saved.lon === 'number') place = saved;
+} catch (e) {}
+var T = null, wins = [], loadedKey = '', loading = false, retryAt = 0;
+function fetchDay(d) {
+var ds = pad(d.getDate()) + '-' + pad(d.getMonth() + 1) + '-' + d.getFullYear();
+var key = 'namaz:t:' + place.lat.toFixed(3) + ',' + place.lon.toFixed(3) + ':' + ds;
+var raw = null;
+try { raw = JSON.parse(sGet(key) || 'null'); } catch (e) {}
+var p;
+if (raw) {
+p = Promise.resolve(raw);
+} else {
+var url = 'https://api.aladhan.com/v1/timings/' + ds +
+'?latitude=' + place.lat + '&longitude=' + place.lon +
+'&method=1&school=1&timezonestring=' + encodeURIComponent(place.tz || 'Asia/Dhaka');
+p = fetch(url).then(function (r) {
+if (!r.ok) throw new Error('http ' + r.status);
+return r.json();
+}).then(function (j) {
+var t = j.data.timings;
+var o = { Fajr: t.Fajr, Sunrise: t.Sunrise, Dhuhr: t.Dhuhr, Asr: t.Asr, Sunset: t.Sunset, Maghrib: t.Maghrib, Isha: t.Isha };
+sSet(key, JSON.stringify(o));
+return o;
+});
+}
+return p.then(function (o) {
+return {
+Fajr: toDate(d, o.Fajr), Sunrise: toDate(d, o.Sunrise), Dhuhr: toDate(d, o.Dhuhr),
+Asr: toDate(d, o.Asr), Sunset: toDate(d, o.Sunset), Maghrib: toDate(d, o.Maghrib), Isha: toDate(d, o.Isha)
+};
+});
+}
+function winsFor(x, nextFajr) {
+var sr = new Date(x.Sunrise.getTime() + CFG.SUNRISE * MIN);
+var zw = new Date(x.Dhuhr.getTime() - CFG.ZAWAL * MIN);
+return [
+{ k: 'fajr', kind: 'fard', s: x.Fajr, e: x.Sunrise },
+{ k: 'sunrise', kind: 'forbid', s: x.Sunrise, e: sr },
+{ k: 'gap', kind: 'gap', s: sr, e: zw, next: 'dhuhr', until: x.Dhuhr },
+{ k: 'zawal', kind: 'forbid', s: zw, e: x.Dhuhr },
+{ k: 'dhuhr', kind: 'fard', s: x.Dhuhr, e: x.Asr },
+{ k: 'asr', kind: 'fard', s: x.Asr, e: x.Sunset },
+{ k: 'maghrib', kind: 'fard', s: x.Maghrib, e: x.Isha },
