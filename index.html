@@ -1,480 +1,403 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>নামাজের সময়</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
---bg:#eef2f6; --card:#ffffff; --text:#14213d; --muted:#586379; --line:#dde3ec;
---good:#0f6b66; --goodbg:#dff1ef;
---warn:#8a5a00; --warnbg:#fbeccb;
---bad:#a8322d; --badbg:#fadedb;
---calm:#3a4f7a; --calmbg:#e3e9f4;
---track:#dde3ec;
-color-scheme:light dark;
-}
-@media (prefers-color-scheme:dark){
-:root{
---bg:#0e1524; --card:#161f33; --text:#e9eefb; --muted:#9aa7c2; --line:#26324d;
---good:#6fd1c9; --goodbg:#12343a;
---warn:#f0bf62; --warnbg:#3a2c10;
---bad:#ff9a92; --badbg:#431d1b;
---calm:#9db6ec; --calmbg:#1d2a47;
---track:#26324d;
-}
-}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;font-size:18px}
-main{max-width:520px;margin:0 auto;padding:16px 16px 32px}
-.top{text-align:center;margin:14px 0 12px}
-.clock{font-size:1.8rem;font-weight:700;line-height:1.2}
-.muted{color:var(--muted);font-size:.95rem}
-.big{
-display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-width:min(80vw,340px);aspect-ratio:1;margin:18px auto;padding:20px;border:0;border-radius:50%;
-background:#1f9d63;color:#fff;font:inherit;cursor:pointer;text-align:center;
-box-shadow:0 8px 24px rgba(0,0,0,.25);
-}
-.big[data-tone="warn"]{background:#9a6200}
-.big[data-tone="bad"]{background:#b3261e}
-.big[data-tone="calm"]{background:#2f6fb0}
-.big:active{transform:scale(.97)}
-.big.speaking{box-shadow:0 0 0 10px rgba(31,157,99,.35),0 8px 24px rgba(0,0,0,.25)}
-.big:focus-visible{outline:4px solid var(--text);outline-offset:4px}
-.big-ic{font-size:3rem;line-height:1}
-.big-text{font-size:1.9rem;font-weight:700;line-height:1.25}
-.bars{display:none;align-items:center;justify-content:center;gap:12px;height:140px}
-.bars i{display:block;width:16px;height:100%;border-radius:999px;background:#fff;transform:scaleY(.25);animation:wave 1s ease-in-out infinite}
-.bars i:nth-child(1){animation-delay:-.9s}
-.bars i:nth-child(2){animation-delay:-.6s}
-.bars i:nth-child(3){animation-delay:-.3s}
-.bars i:nth-child(4){animation-delay:-.75s}
-.bars i:nth-child(5){animation-delay:-.45s}
-@keyframes wave{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
-.big.speaking .big-ic,.big.speaking .big-text{display:none}
-.big.speaking .bars{display:flex}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
-.status{border-left:8px solid var(--calm)}
-.status.good{border-left-color:var(--good)}
-.status.warn{border-left-color:var(--warn)}
-.status.bad{border-left-color:var(--bad)}
-.badge{display:inline-block;font-size:1rem;font-weight:600;padding:2px 12px;border-radius:999px;background:var(--calmbg);color:var(--calm)}
-.good .badge{background:var(--goodbg);color:var(--good)}
-.warn .badge{background:var(--warnbg);color:var(--warn)}
-.bad .badge{background:var(--badbg);color:var(--bad)}
-.msg{font-size:1.3rem;font-weight:600;margin:10px 0 14px}
-.count-label{display:block;color:var(--muted);font-size:1rem}
-.count{display:block;font-size:2.4rem;font-weight:700;line-height:1.2}
-.bar{height:10px;border-radius:999px;background:var(--track);margin:12px 0 4px;overflow:hidden;position:relative}
-.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--good);border-radius:999px}
-.warn .bar i{background:var(--warn)}
-.bad .bar i{background:var(--bad)}
-.btn{margin-top:12px;font:inherit;font-weight:600;font-size:1.1rem;background:var(--text);color:var(--bg);border:0;border-radius:12px;padding:12px 18px;cursor:pointer}
-.btn:focus-visible,.link:focus-visible{outline:3px solid var(--calm);outline-offset:2px}
-table{width:100%;border-collapse:collapse}
-td{padding:12px 8px;border-bottom:1px solid var(--line);font-size:1.35rem}
-tr:last-child td{border-bottom:0}
-td:last-child{text-align:right;font-variant-numeric:tabular-nums}
-tr.now td{font-weight:700;color:var(--good);background:var(--goodbg)}
-tr.now td:first-child{border-radius:10px 0 0 10px;padding-left:12px}
-tr.now td:last-child{border-radius:0 10px 10px 0;padding-right:12px}
-.bottom{display:flex;justify-content:center;gap:16px;margin:6px 0}
-.link{background:none;border:0;color:var(--calm);font:inherit;font-size:1rem;padding:8px;cursor:pointer}
-.foot{color:var(--muted);font-size:.85rem;margin:8px 4px 0;text-align:center}
-[hidden]{display:none!important}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>নামাজের সময়সূচি - মাদারগঞ্জ, জামালপুর</title>
+  <meta name="theme-color" content="#0d1526">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #16223a;
+      --primary: #2d70b3;
+      --primary-hover: #3680cb;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #7da6e3;
+      --badge-bg: #1e2d4a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px 16px 32px;
+      text-align: center;
+    }
+
+    .speak-btn {
+      width: 256px;
+      height: 256px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: none;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(45, 112, 179, 0.35);
+      transition: transform 0.15s ease, background 0.2s ease;
+      margin: 12px 0 24px;
+      padding: 20px;
+    }
+
+    .speak-btn:active {
+      transform: scale(0.95);
+      background: var(--primary-hover);
+    }
+
+    .icon {
+      font-size: 54px;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    .btn-text {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .clock-big {
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .clock-sub {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .status-card, .schedule-card {
+      background: var(--card);
+      width: 100%;
+      max-width: 400px;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: left;
+      margin-bottom: 18px;
+    }
+
+    .status-card {
+      border-left: 5px solid #93b4ec;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .status-msg {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .countdown-label {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .countdown-time {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #ffffff;
+    }
+
+    .schedule-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .prayer-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 10px;
+      font-size: 17px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .prayer-row:last-child {
+      border-bottom: none;
+    }
+
+    .prayer-row.active {
+      background: rgba(45, 112, 179, 0.3);
+      border-radius: 10px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+  </style>
 </head>
 <body>
-<main>
-<button id="big" class="big" data-tone="calm" type="button" aria-label="নামাজের সময় শুনতে চাপুন">
-<span class="big-ic" aria-hidden="true">🔊</span>
-<span id="bigText" class="big-text">নামাজের সময় জানতে চাপো</span>
-<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-</button>
-<div class="top">
-<div id="clock" class="clock">--:--:--</div>
-<div id="sentence" class="muted"></div>
-</div>
-<section id="status" class="card status">
-<span id="badge" class="badge">লোড হচ্ছে.</span>
-<p id="msg" class="msg">আজকের নামাজের সময় আনা হচ্ছে...</p>
-<div id="barWrap" class="bar" hidden><i id="barFill"></i></div>
-<div id="countBox" hidden>
-<span id="countLabel" class="count-label"></span>
-<span id="count" class="count"></span>
-</div>
-<button id="retry" class="btn" type="button" hidden>আবার চেষ্টা করুন</button>
-</section>
-<section class="card"><table id="table"><tbody></tbody></table></section>
-<div class="bottom">
-<button id="loc" class="link" type="button">📍 <span id="place">মাদারগঞ্জ, জামালপুর</span></button>
-<button id="reset" class="link" type="button" hidden>মাদারগঞ্জ ব্যবহার করুন</button>
-</div>
-<p class="foot">সময়ের উৎস: Aladhan (করাচি পদ্ধতি, হানাফি আসর)। নিষিদ্ধ ও মাকরুহ সময়ের হিসাব আনুমানিক, তাই নিশ্চিত হতে স্থানীয় মসজিদের সময়সূচি ও আলেমের পরামর্শ দেখুন।</p>
-</main>
-<script>
-(function () {
-'use strict';
-var MIN = 60000;
-var CFG = {
-START: 15,
-NEAR_END: 20,
-SUNRISE: 15,
-ZAWAL: 6
-};
-var IDLE_TEXT = 'নামাজের সময় জানতে চাপো';
-var DEFAULT_PLACE = { lat: 24.8500, lon: 89.8000, tz: 'Asia/Dhaka', name: 'মাদারগঞ্জ, জামালপুর' };
-var NAMES = {
-fajr: ['ফজর', 'ফজরের'],
-dhuhr: ['জোহর', 'জোহরের'],
-asr: ['আসর', 'আসরের'],
-maghrib: ['মাগরিব', 'মাগরিবের'],
-isha: ['ইশা', 'ইশার']
-};
-var NEAR = {
-fajr: 'ফজরের ওয়াক্ত প্রায় শেষ, একটু পরেই সূর্যোদয়। তাড়াতাড়ি নামাজ পড়ুন।',
-dhuhr: 'জোহরের ওয়াক্ত প্রায় শেষ, একটু পরেই আসরের ওয়াক্ত শুরু। তাড়াতাড়ি নামাজ পড়ুন।',
-asr: 'আসরের ওয়াক্ত প্রায় শেষ, সূর্য হলুদ হয়ে আসছে। এই সময় নামাজ মাকরুহ, তবে আজকের আসর না পড়ে থাকলে এখনই পড়ে নিন। নফল নামাজ এখন পড়া যাবে না।',
-maghrib: 'মাগরিবের ওয়াক্ত প্রায় শেষ, একটু পরেই ইশার সময় শুরু। তাড়াতাড়ি নামাজ পড়ুন।',
-isha: 'ইশার ওয়াক্ত প্রায় শেষ, একটু পরেই ফজরের সময়। তাড়াতাড়ি নামাজ পড়ুন।'
-};
-var FORBID = {
-sunrise: 'এখন সূর্যোদয়ের সময়, নামাজ পড়া নিষিদ্ধ। ফজর না পড়ে থাকলে এই সময় শেষ হওয়ার পর কাযা পড়ুন।',
-zawal: 'এখন দুপুরের নিষিদ্ধ সময় (সূর্য ঠিক মাথার উপরে), এখন নামাজ পড়া যাবে না। জোহরের ওয়াক্ত শুরু হতে আর একটু বাকি।'
-};
-var BN = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-var WORDS = ['শূন্য', 'এক', 'দুই', 'তিন', 'চার', 'পাঁচ', 'ছয়', 'সাত', 'আট', 'নয়', 'দশ',
-'এগারো', 'বারো', 'তেরো', 'চৌদ্দ', 'পনেরো', 'ষোলো', 'সতেরো', 'আঠারো', 'উনিশ', 'কুড়ি',
-'একুশ', 'বাইশ', 'তেইশ', 'চব্বিশ', 'পঁচিশ', 'ছাব্বিশ', 'সাতাশ', 'আটাশ', 'ঊনত্রিশ', 'ত্রিশ',
-'একত্রিশ', 'বত্রিশ', 'তেত্রিশ', 'চৌত্রিশ', 'পঁয়ত্রিশ', 'ছত্রিশ', 'সাঁইত্রিশ', 'আটত্রিশ', 'ঊনচল্লিশ', 'চল্লিশ',
-'একচল্লিশ', 'বিয়াল্লিশ', 'তেতাল্লিশ', 'চুয়াল্লিশ', 'পঁয়তাল্লিশ', 'ছেচল্লিশ', 'সাতচল্লিশ', 'আটচল্লিশ', 'ঊনপঞ্চাশ', 'পঞ্চাশ',
-'একান্ন', 'বাহান্ন', 'তিপ্পান্ন', 'চুয়ান্ন', 'পঞ্চান্ন', 'ছাপ্পান্ন', 'সাতান্ন', 'আটান্ন', 'ঊনষাট'];
-function bn(s) { return String(s).replace(/\d/g, function (d) { return BN[d]; }); }
-function w(n) { return WORDS[n] || bn(n); }
-function pad(n) { return (n < 10 ? '0' : '') + n; }
-function sGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-function sSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-function $(id) { return document.getElementById(id); }
-function dayKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-function period(h) {
-if (h >= 4 && h < 12) return 'সকাল';
-if (h >= 12 && h < 16) return 'দুপুর';
-if (h >= 16 && h < 18) return 'বিকাল';
-if (h >= 18 && h < 20) return 'সন্ধ্যা';
-return 'রাত';
-}
-function fmtTime(d, withSec) {
-var h = d.getHours(), h12 = h % 12 || 12;
-return period(h) + ' ' + bn(h12) + ':' + bn(pad(d.getMinutes())) + (withSec ? ':' + bn(pad(d.getSeconds())) : '');
-}
-function sentence(d) {
-var h = d.getHours(), h12 = h % 12 || 12, m = d.getMinutes();
-return period(h) + ' ' + bn(h12) + (m === 0 ? 'টা বাজে' : 'টা ' + bn(m) + ' মিনিট');
-}
-function sentenceSpoken(d) {
-var h = d.getHours(), h12 = h % 12 || 12, m = d.getMinutes();
-return period(h) + ' ' + w(h12) + (m === 0 ? 'টা বাজে' : 'টা ' + w(m) + ' মিনিট');
-}
-function hms(ms) {
-var s = Math.max(0, Math.floor(ms / 1000));
-return bn(pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60));
-}
-function spoken(ms) {
-var total = Math.max(0, Math.ceil(ms / MIN)), h = Math.floor(total / 60), m = total % 60;
-if (h > 0) return w(h) + ' ঘণ্টা' + (m ? ' ' + w(m) + ' মিনিট' : '');
-return w(m) + ' মিনিট';
-}
-function toDate(base, str) {
-var m = /(\d{1,2}):(\d{2})/.exec(str);
-return new Date(base.getFullYear(), base.getMonth(), base.getDate(), +m[1], +m[2], 0);
-}
-var place = DEFAULT_PLACE;
-try {
-var saved = JSON.parse(sGet('namaz:place2') || 'null');
-if (saved && typeof saved.lat === 'number' && typeof saved.lon === 'number') place = saved;
-} catch (e) {}
-var T = null, wins = [], loadedKey = '', loading = false, retryAt = 0;
-function fetchDay(d) {
-var ds = pad(d.getDate()) + '-' + pad(d.getMonth() + 1) + '-' + d.getFullYear();
-var key = 'namaz:t:' + place.lat.toFixed(3) + ',' + place.lon.toFixed(3) + ':' + ds;
-var raw = null;
-try { raw = JSON.parse(sGet(key) || 'null'); } catch (e) {}
-var p;
-if (raw) {
-p = Promise.resolve(raw);
-} else {
-var url = 'https://api.aladhan.com/v1/timings/' + ds +
-'?latitude=' + place.lat + '&longitude=' + place.lon +
-'&method=1&school=1&timezonestring=' + encodeURIComponent(place.tz || 'Asia/Dhaka');
-p = fetch(url).then(function (r) {
-if (!r.ok) throw new Error('http ' + r.status);
-return r.json();
-}).then(function (j) {
-var t = j.data.timings;
-var o = { Fajr: t.Fajr, Sunrise: t.Sunrise, Dhuhr: t.Dhuhr, Asr: t.Asr, Sunset: t.Sunset, Maghrib: t.Maghrib, Isha: t.Isha };
-sSet(key, JSON.stringify(o));
-return o;
-});
-}
-return p.then(function (o) {
-return {
-Fajr: toDate(d, o.Fajr), Sunrise: toDate(d, o.Sunrise), Dhuhr: toDate(d, o.Dhuhr),
-Asr: toDate(d, o.Asr), Sunset: toDate(d, o.Sunset), Maghrib: toDate(d, o.Maghrib), Isha: toDate(d, o.Isha)
-};
-});
-}
-function winsFor(x, nextFajr) {
-var sr = new Date(x.Sunrise.getTime() + CFG.SUNRISE * MIN);
-var zw = new Date(x.Dhuhr.getTime() - CFG.ZAWAL * MIN);
-return [
-{ k: 'fajr', kind: 'fard', s: x.Fajr, e: x.Sunrise },
-{ k: 'sunrise', kind: 'forbid', s: x.Sunrise, e: sr },
-{ k: 'gap', kind: 'gap', s: sr, e: zw, next: 'dhuhr', until: x.Dhuhr },
-{ k: 'zawal', kind: 'forbid', s: zw, e: x.Dhuhr },
-{ k: 'dhuhr', kind: 'fard', s: x.Dhuhr, e: x.Asr },
-{ k: 'asr', kind: 'fard', s: x.Asr, e: x.Sunset },
-{ k: 'maghrib', kind: 'fard', s: x.Maghrib, e: x.Isha },
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>নামাজের সময়</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
---bg:#eef2f6; --card:#ffffff; --text:#14213d; --muted:#586379; --line:#dde3ec;
---good:#0f6b66; --goodbg:#dff1ef;
---warn:#8a5a00; --warnbg:#fbeccb;
---bad:#a8322d; --badbg:#fadedb;
---calm:#3a4f7a; --calmbg:#e3e9f4;
---track:#dde3ec;
-color-scheme:light dark;
-}
-@media (prefers-color-scheme:dark){
-:root{
---bg:#0e1524; --card:#161f33; --text:#e9eefb; --muted:#9aa7c2; --line:#26324d;
---good:#6fd1c9; --goodbg:#12343a;
---warn:#f0bf62; --warnbg:#3a2c10;
---bad:#ff9a92; --badbg:#431d1b;
---calm:#9db6ec; --calmbg:#1d2a47;
---track:#26324d;
-}
-}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;font-size:18px}
-main{max-width:520px;margin:0 auto;padding:16px 16px 32px}
-.top{text-align:center;margin:14px 0 12px}
-.clock{font-size:1.8rem;font-weight:700;line-height:1.2}
-.muted{color:var(--muted);font-size:.95rem}
-.big{
-display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-width:min(80vw,340px);aspect-ratio:1;margin:18px auto;padding:20px;border:0;border-radius:50%;
-background:#1f9d63;color:#fff;font:inherit;cursor:pointer;text-align:center;
-box-shadow:0 8px 24px rgba(0,0,0,.25);
-}
-.big[data-tone="warn"]{background:#9a6200}
-.big[data-tone="bad"]{background:#b3261e}
-.big[data-tone="calm"]{background:#2f6fb0}
-.big:active{transform:scale(.97)}
-.big.speaking{box-shadow:0 0 0 10px rgba(31,157,99,.35),0 8px 24px rgba(0,0,0,.25)}
-.big:focus-visible{outline:4px solid var(--text);outline-offset:4px}
-.big-ic{font-size:3rem;line-height:1}
-.big-text{font-size:1.9rem;font-weight:700;line-height:1.25}
-.bars{display:none;align-items:center;justify-content:center;gap:12px;height:140px}
-.bars i{display:block;width:16px;height:100%;border-radius:999px;background:#fff;transform:scaleY(.25);animation:wave 1s ease-in-out infinite}
-.bars i:nth-child(1){animation-delay:-.9s}
-.bars i:nth-child(2){animation-delay:-.6s}
-.bars i:nth-child(3){animation-delay:-.3s}
-.bars i:nth-child(4){animation-delay:-.75s}
-.bars i:nth-child(5){animation-delay:-.45s}
-@keyframes wave{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
-.big.speaking .big-ic,.big.speaking .big-text{display:none}
-.big.speaking .bars{display:flex}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
-.status{border-left:8px solid var(--calm)}
-.status.good{border-left-color:var(--good)}
-.status.warn{border-left-color:var(--warn)}
-.status.bad{border-left-color:var(--bad)}
-.badge{display:inline-block;font-size:1rem;font-weight:600;padding:2px 12px;border-radius:999px;background:var(--calmbg);color:var(--calm)}
-.good .badge{background:var(--goodbg);color:var(--good)}
-.warn .badge{background:var(--warnbg);color:var(--warn)}
-.bad .badge{background:var(--badbg);color:var(--bad)}
-.msg{font-size:1.3rem;font-weight:600;margin:10px 0 14px}
-.count-label{display:block;color:var(--muted);font-size:1rem}
-.count{display:block;font-size:2.4rem;font-weight:700;line-height:1.2}
-.bar{height:10px;border-radius:999px;background:var(--track);margin:12px 0 4px;overflow:hidden;position:relative}
-.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--good);border-radius:999px}
-.warn .bar i{background:var(--warn)}
-.bad .bar i{background:var(--bad)}
-.btn{margin-top:12px;font:inherit;font-weight:600;font-size:1.1rem;background:var(--text);color:var(--bg);border:0;border-radius:12px;padding:12px 18px;cursor:pointer}
-.btn:focus-visible,.link:focus-visible{outline:3px solid var(--calm);outline-offset:2px}
-table{width:100%;border-collapse:collapse}
-td{padding:12px 8px;border-bottom:1px solid var(--line);font-size:1.35rem}
-tr:last-child td{border-bottom:0}
-td:last-child{text-align:right;font-variant-numeric:tabular-nums}
-tr.now td{font-weight:700;color:var(--good);background:var(--goodbg)}
-tr.now td:first-child{border-radius:10px 0 0 10px;padding-left:12px}
-tr.now td:last-child{border-radius:0 10px 10px 0;padding-right:12px}
-.bottom{display:flex;justify-content:center;gap:16px;margin:6px 0}
-.link{background:none;border:0;color:var(--calm);font:inherit;font-size:1rem;padding:8px;cursor:pointer}
-.foot{color:var(--muted);font-size:.85rem;margin:8px 4px 0;text-align:center}
-[hidden]{display:none!important}
-</style>
-</head>
-<body>
-<main>
-<button id="big" class="big" data-tone="calm" type="button" aria-label="নামাজের সময় শুনতে চাপুন">
-<span class="big-ic" aria-hidden="true">🔊</span>
-<span id="bigText" class="big-text">নামাজের সময় জানতে চাপো</span>
-<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-</button>
-<div class="top">
-<div id="clock" class="clock">--:--:--</div>
-<div id="sentence" class="muted"></div>
-</div>
-<section id="status" class="card status">
-<span id="badge" class="badge">লোড হচ্ছে.</span>
-<p id="msg" class="msg">আজকের নামাজের সময় আনা হচ্ছে...</p>
-<div id="barWrap" class="bar" hidden><i id="barFill"></i></div>
-<div id="countBox" hidden>
-<span id="countLabel" class="count-label"></span>
-<span id="count" class="count"></span>
-</div>
-<button id="retry" class="btn" type="button" hidden>আবার চেষ্টা করুন</button>
-</section>
-<section class="card"><table id="table"><tbody></tbody></table></section>
-<div class="bottom">
-<button id="loc" class="link" type="button">📍 <span id="place">মাদারগঞ্জ, জামালপুর</span></button>
-<button id="reset" class="link" type="button" hidden>মাদারগঞ্জ ব্যবহার করুন</button>
-</div>
-<p class="foot">সময়ের উৎস: Aladhan (করাচি পদ্ধতি, হানাফি আসর)। নিষিদ্ধ ও মাকরুহ সময়ের হিসাব আনুমানিক, তাই নিশ্চিত হতে স্থানীয় মসজিদের সময়সূচি ও আলেমের পরামর্শ দেখুন।</p>
-</main>
-<script>
-(function () {
-'use strict';
-var MIN = 60000;
-var CFG = {
-START: 15,
-NEAR_END: 20,
-SUNRISE: 15,
-ZAWAL: 6
-};
-var IDLE_TEXT = 'নামাজের সময় জানতে চাপো';
-var DEFAULT_PLACE = { lat: 24.8500, lon: 89.8000, tz: 'Asia/Dhaka', name: 'মাদারগঞ্জ, জামালপুর' };
-var NAMES = {
-fajr: ['ফজর', 'ফজরের'],
-dhuhr: ['জোহর', 'জোহরের'],
-asr: ['আসর', 'আসরের'],
-maghrib: ['মাগরিব', 'মাগরিবের'],
-isha: ['ইশা', 'ইশার']
-};
-var NEAR = {
-fajr: 'ফজরের ওয়াক্ত প্রায় শেষ, একটু পরেই সূর্যোদয়। তাড়াতাড়ি নামাজ পড়ুন।',
-dhuhr: 'জোহরের ওয়াক্ত প্রায় শেষ, একটু পরেই আসরের ওয়াক্ত শুরু। তাড়াতাড়ি নামাজ পড়ুন।',
-asr: 'আসরের ওয়াক্ত প্রায় শেষ, সূর্য হলুদ হয়ে আসছে। এই সময় নামাজ মাকরুহ, তবে আজকের আসর না পড়ে থাকলে এখনই পড়ে নিন। নফল নামাজ এখন পড়া যাবে না।',
-maghrib: 'মাগরিবের ওয়াক্ত প্রায় শেষ, একটু পরেই ইশার সময় শুরু। তাড়াতাড়ি নামাজ পড়ুন।',
-isha: 'ইশার ওয়াক্ত প্রায় শেষ, একটু পরেই ফজরের সময়। তাড়াতাড়ি নামাজ পড়ুন।'
-};
-var FORBID = {
-sunrise: 'এখন সূর্যোদয়ের সময়, নামাজ পড়া নিষিদ্ধ। ফজর না পড়ে থাকলে এই সময় শেষ হওয়ার পর কাযা পড়ুন।',
-zawal: 'এখন দুপুরের নিষিদ্ধ সময় (সূর্য ঠিক মাথার উপরে), এখন নামাজ পড়া যাবে না। জোহরের ওয়াক্ত শুরু হতে আর একটু বাকি।'
-};
-var BN = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-var WORDS = ['শূন্য', 'এক', 'দুই', 'তিন', 'চার', 'পাঁচ', 'ছয়', 'সাত', 'আট', 'নয়', 'দশ',
-'এগারো', 'বারো', 'তেরো', 'চৌদ্দ', 'পনেরো', 'ষোলো', 'সতেরো', 'আঠারো', 'উনিশ', 'কুড়ি',
-'একুশ', 'বাইশ', 'তেইশ', 'চব্বিশ', 'পঁচিশ', 'ছাব্বিশ', 'সাতাশ', 'আটাশ', 'ঊনত্রিশ', 'ত্রিশ',
-'একত্রিশ', 'বত্রিশ', 'তেত্রিশ', 'চৌত্রিশ', 'পঁয়ত্রিশ', 'ছত্রিশ', 'সাঁইত্রিশ', 'আটত্রিশ', 'ঊনচল্লিশ', 'চল্লিশ',
-'একচল্লিশ', 'বিয়াল্লিশ', 'তেতাল্লিশ', 'চুয়াল্লিশ', 'পঁয়তাল্লিশ', 'ছেচল্লিশ', 'সাতচল্লিশ', 'আটচল্লিশ', 'ঊনপঞ্চাশ', 'পঞ্চাশ',
-'একান্ন', 'বাহান্ন', 'তিপ্পান্ন', 'চুয়ান্ন', 'পঞ্চান্ন', 'ছাপ্পান্ন', 'সাতান্ন', 'আটান্ন', 'ঊনষাট'];
-function bn(s) { return String(s).replace(/\d/g, function (d) { return BN[d]; }); }
-function w(n) { return WORDS[n] || bn(n); }
-function pad(n) { return (n < 10 ? '0' : '') + n; }
-function sGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-function sSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-function $(id) { return document.getElementById(id); }
-function dayKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-function period(h) {
-if (h >= 4 && h < 12) return 'সকাল';
-if (h >= 12 && h < 16) return 'দুপুর';
-if (h >= 16 && h < 18) return 'বিকাল';
-if (h >= 18 && h < 20) return 'সন্ধ্যা';
-return 'রাত';
-}
-function fmtTime(d, withSec) {
-var h = d.getHours(), h12 = h % 12 || 12;
-return period(h) + ' ' + bn(h12) + ':' + bn(pad(d.getMinutes())) + (withSec ? ':' + bn(pad(d.getSeconds())) : '');
-}
-function sentence(d) {
-var h = d.getHours(), h12 = h % 12 || 12, m = d.getMinutes();
-return period(h) + ' ' + bn(h12) + (m === 0 ? 'টা বাজে' : 'টা ' + bn(m) + ' মিনিট');
-}
-function sentenceSpoken(d) {
-var h = d.getHours(), h12 = h % 12 || 12, m = d.getMinutes();
-return period(h) + ' ' + w(h12) + (m === 0 ? 'টা বাজে' : 'টা ' + w(m) + ' মিনিট');
-}
-function hms(ms) {
-var s = Math.max(0, Math.floor(ms / 1000));
-return bn(pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60));
-}
-function spoken(ms) {
-var total = Math.max(0, Math.ceil(ms / MIN)), h = Math.floor(total / 60), m = total % 60;
-if (h > 0) return w(h) + ' ঘণ্টা' + (m ? ' ' + w(m) + ' মিনিট' : '');
-return w(m) + ' মিনিট';
-}
-function toDate(base, str) {
-var m = /(\d{1,2}):(\d{2})/.exec(str);
-return new Date(base.getFullYear(), base.getMonth(), base.getDate(), +m[1], +m[2], 0);
-}
-var place = DEFAULT_PLACE;
-try {
-var saved = JSON.parse(sGet('namaz:place2') || 'null');
-if (saved && typeof saved.lat === 'number' && typeof saved.lon === 'number') place = saved;
-} catch (e) {}
-var T = null, wins = [], loadedKey = '', loading = false, retryAt = 0;
-function fetchDay(d) {
-var ds = pad(d.getDate()) + '-' + pad(d.getMonth() + 1) + '-' + d.getFullYear();
-var key = 'namaz:t:' + place.lat.toFixed(3) + ',' + place.lon.toFixed(3) + ':' + ds;
-var raw = null;
-try { raw = JSON.parse(sGet(key) || 'null'); } catch (e) {}
-var p;
-if (raw) {
-p = Promise.resolve(raw);
-} else {
-var url = 'https://api.aladhan.com/v1/timings/' + ds +
-'?latitude=' + place.lat + '&longitude=' + place.lon +
-'&method=1&school=1&timezonestring=' + encodeURIComponent(place.tz || 'Asia/Dhaka');
-p = fetch(url).then(function (r) {
-if (!r.ok) throw new Error('http ' + r.status);
-return r.json();
-}).then(function (j) {
-var t = j.data.timings;
-var o = { Fajr: t.Fajr, Sunrise: t.Sunrise, Dhuhr: t.Dhuhr, Asr: t.Asr, Sunset: t.Sunset, Maghrib: t.Maghrib, Isha: t.Isha };
-sSet(key, JSON.stringify(o));
-return o;
-});
-}
-return p.then(function (o) {
-return {
-Fajr: toDate(d, o.Fajr), Sunrise: toDate(d, o.Sunrise), Dhuhr: toDate(d, o.Dhuhr),
-Asr: toDate(d, o.Asr), Sunset: toDate(d, o.Sunset), Maghrib: toDate(d, o.Maghrib), Isha: toDate(d, o.Isha)
-};
-});
-}
-function winsFor(x, nextFajr) {
-var sr = new Date(x.Sunrise.getTime() + CFG.SUNRISE * MIN);
-var zw = new Date(x.Dhuhr.getTime() - CFG.ZAWAL * MIN);
-return [
-{ k: 'fajr', kind: 'fard', s: x.Fajr, e: x.Sunrise },
-{ k: 'sunrise', kind: 'forbid', s: x.Sunrise, e: sr },
-{ k: 'gap', kind: 'gap', s: sr, e: zw, next: 'dhuhr', until: x.Dhuhr },
-{ k: 'zawal', kind: 'forbid', s: zw, e: x.Dhuhr },
-{ k: 'dhuhr', kind: 'fard', s: x.Dhuhr, e: x.Asr },
-{ k: 'asr', kind: 'fard', s: x.Asr, e: x.Sunset },
-{ k: 'maghrib', kind: 'fard', s: x.Maghrib, e: x.Isha },
+  <button class="speak-btn" id="speakBtn" aria-label="নামাজের সময় জানতে চাপো">
+    <div class="icon">📢</div>
+    <div class="btn-text">নামাজের সময়<br>জানতে চাপো</div>
+  </button>
+
+  <div class="clock-big" id="clockBig">সকাল ০:০০:০০</div>
+  <div class="clock-sub" id="clockSub">সময় লোড হচ্ছে...</div>
+
+  <div class="status-card">
+    <div class="badge" id="badge">লোড হচ্ছে...</div>
+    <div class="status-msg" id="statusMsg">নামাজের সময়সূচি যাচাই করা হচ্ছে...</div>
+    <div class="countdown-label" id="countdownLabel">পরবর্তী ওয়াক্ত শুরু হতে বাকি</div>
+    <div class="countdown-time" id="countdownTime">০০:০০:০০</div>
+  </div>
+
+  <div class="schedule-card">
+    <div class="schedule-header">
+      <span>আজকের সময়সূচি</span>
+      <span id="locLabel">মাদারগঞ্জ, জামালপুর</span>
+    </div>
+    <div id="scheduleList"></div>
+  </div>
+
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+
+      const PLACE = {
+        lat: 24.8880,
+        lng: 89.7540,
+        name: "মাদারগঞ্জ, জামালপুর"
+      };
+
+      const DEFAULT_TIMINGS = {
+        Fajr: "05:13",
+        Sunrise: "06:33",
+        Dhuhr: "11:59",
+        Asr: "15:40",
+        Maghrib: "17:16",
+        Isha: "18:36"
+      };
+
+      const NAMES = {
+        Fajr: "ফজর",
+        Sunrise: "সূর্যোদয়",
+        Dhuhr: "জোহর",
+        Asr: "আসর",
+        Maghrib: "মাগরিব",
+        Isha: "এশা"
+      };
+
+      const BN = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      const toBn = (s) => String(s).replace(/\d/g, (d) => BN[d]);
+      const pad = (n) => (n < 10 ? '0' + n : '' + n);
+
+      function sGet(k, f) {
+        try {
+          const v = localStorage.getItem(k);
+          return v ? JSON.parse(v) : f;
+        } catch (e) {
+          return f;
+        }
+      }
+
+      function sSet(k, v) {
+        try {
+          localStorage.setItem(k, JSON.stringify(v));
+        } catch (e) {}
+      }
+
+      let T = sGet('namaz:timings_jamalpur', DEFAULT_TIMINGS);
+      let lastDate = localStorage.getItem('namaz:timings_jamalpur_date') || '';
+      let speechText = '';
+      let lastActiveKey = null;
+
+      function periodBn(h) {
+        if (h >= 4 && h < 6) return "ভোর";
+        if (h >= 6 && h < 12) return "সকাল";
+        if (h >= 12 && h < 15) return "দুপুর";
+        if (h >= 15 && h < 18) return "বিকেল";
+        if (h >= 18 && h < 20) return "সন্ধ্যা";
+        return "রাত";
+      }
+
+      function fmt12(h, m) {
+        return `${periodBn(h)} ${toBn(h % 12 || 12)}:${toBn(pad(m))}`;
+      }
+
+      function toDate(t, base) {
+        const clean = String(t || '').split(' ')[0];
+        const [h, m] = clean.split(':').map(Number);
+        const d = new Date(base);
+        d.setHours(h || 0, m || 0, 0, 0);
+        return d;
+      }
+
+      async function fetchTimings(force = false) {
+        if (!navigator.onLine) return;
+        const today = new Date().toISOString().slice(0, 10);
+        if (!force && lastDate === today) return;
+
+        try {
+          const url = `https://api.aladhan.com/v1/timings?latitude=${PLACE.lat}&longitude=${PLACE.lng}&method=1&school=1`;
+          const res = await fetch(url, { cache: 'no-store' });
+          const data = await res.json();
+          const tm = data && data.data && data.data.timings;
+          if (tm) {
+            T = {
+              Fajr: tm.Fajr.split(' ')[0],
+              Sunrise: tm.Sunrise.split(' ')[0],
+              Dhuhr: tm.Dhuhr.split(' ')[0],
+              Asr: tm.Asr.split(' ')[0],
+              Maghrib: tm.Maghrib.split(' ')[0],
+              Isha: tm.Isha.split(' ')[0]
+            };
+            lastDate = today;
+            sSet('namaz:timings_jamalpur', T);
+            localStorage.setItem('namaz:timings_jamalpur_date', today);
+            renderSchedule(lastActiveKey);
+          }
+        } catch (e) {}
+      }
+
+      function getInfo(now) {
+        const fajr = toDate(T.Fajr, now);
+        const sunrise = toDate(T.Sunrise, now);
+        const dhuhr = toDate(T.Dhuhr, now);
+        const asr = toDate(T.Asr, now);
+        const maghrib = toDate(T.Maghrib, now);
+        const isha = toDate(T.Isha, now);
+
+        const nextFajr = new Date(fajr);
+        nextFajr.setDate(nextFajr.getDate() + 1);
+
+        if (now >= fajr && now < sunrise) {
+          return { active: 'Fajr', next: 'Dhuhr', nextTime: dhuhr, endTime: sunrise, farz: true };
+        }
+        if (now >= sunrise && now < dhuhr) {
+          return { active: null, next: 'Dhuhr', nextTime: dhuhr, endTime: null, farz: false };
+        }
+        if (now >= dhuhr && now < asr) {
+          return { active: 'Dhuhr', next: 'Asr', nextTime: asr, endTime: asr, farz: true };
+        }
+        if (now >= asr && now < maghrib) {
+          return { active: 'Asr', next: 'Maghrib', nextTime: maghrib, endTime: maghrib, farz: true };
+        }
+        if (now >= maghrib && now < isha) {
+          return { active: 'Maghrib', next: 'Isha', nextTime: isha, endTime: isha, farz: true };
+        }
+        if (now >= isha) {
+          return { active: 'Isha', next: 'Fajr', nextTime: nextFajr, endTime: nextFajr, farz: true };
+        }
+        return { active: 'Isha', next: 'Fajr', nextTime: fajr, endTime: fajr, farz: true };
+      }
+
+      function renderSchedule(active) {
+        const list = $('scheduleList');
+        list.innerHTML = '';
+        ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].forEach((k) => {
+          if (!T[k]) return;
+          const [h, m] = T[k].split(':').map(Number);
+          const row = document.createElement('div');
+          row.className = 'prayer-row' + (active === k ? ' active' : '');
+          row.innerHTML = `<span>${NAMES[k]}</span><span>${fmt12(h, m)}</span>`;
+          list.appendChild(row);
+        });
+        $('locLabel').textContent = PLACE.name;
+      }
+
+      function tick() {
+        const now = new Date();
+        const h24 = now.getHours();
+        const m = now.getMinutes();
+        const s = now.getSeconds();
+        const p = periodBn(h24);
+        const h12 = h24 % 12 || 12;
+
+        $('clockBig').textContent = `${p} ${toBn(h12)}:${toBn(pad(m))}:${toBn(pad(s))}`;
+        $('clockSub').textContent = `এখন সময় ${p} ${toBn(h12)}টা ${toBn(m)} মিনিট`;
+
+        const info = getInfo(now);
+        lastActiveKey = info.active;
+
+        const target = info.farz ? info.endTime : info.nextTime;
+        const diff = Math.max(0, Math.floor((target - now) / 1000));
+        const dh = Math.floor(diff / 3600);
+        const dm = Math.floor((diff % 3600) / 60);
+        const ds = diff % 60;
+
+        const nextName = NAMES[info.next];
+        if (info.farz) {
+          const aName = NAMES[info.active];
+          $('badge').textContent = `এখন ${aName} ওয়াক্ত`;
+          $('statusMsg').textContent = `এখন ${aName} নামাজের ওয়াক্ত চলছে। পরের নামাজ ${nextName}।`;
+          $('countdownLabel').textContent = `${aName} ওয়াক্ত শেষ হতে বাকি`;
+          speechText = `${PLACE.name}। এখন সময় ${p} ${h12}টা ${m} মিনিট। এখন ${aName} নামাজের ওয়াক্ত চলছে। ওয়াক্ত শেষ হতে বাকি ${dh} ঘণ্টা ${dm} মিনিট।`;
+        } else {
+          $('badge').textContent = `এখন ফরজ নামাজের ওয়াক্ত নেই`;
+          $('statusMsg').textContent = `এখন কোনো ফরজ নামাজের ওয়াক্ত নেই। পরের নামাজ ${nextName}।`;
+          $('countdownLabel').textContent = `${nextName}ের ওয়াক্ত শুরু হতে বাকি`;
+          speechText = `${PLACE.name}। এখন সময় ${p} ${h12}টা ${m} মিনিট। এখন কোনো ফরজ নামাজের ওয়াক্ত নেই। পরের নামাজ ${nextName}, শুরু হতে বাকি ${dh} ঘণ্টা ${dm} মিনিট।`;
+        }
+
+        $('countdownTime').textContent = `${toBn(pad(dh))}:${toBn(pad(dm))}:${toBn(pad(ds))}`;
+        renderSchedule(info.active);
+      }
+
+      function speak() {
+        try {
+          if (!('speechSynthesis' in window)) return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(speechText);
+          u.lang = 'bn-BD';
+          u.rate = 0.95;
+          const v = window.speechSynthesis.getVoices().find((x) => x.lang.includes('bn'));
+          if (v) u.voice = v;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      $('speakBtn').addEventListener('click', speak);
+
+      window.addEventListener('online', () => fetchTimings(true));
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') fetchTimings(false);
+      });
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('service-worker.js').catch(() => {});
+      }
+
+      fetchTimings(false);
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
